@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .register-box {
+            background-color: white;
+            width: 350px;
+            margin: 60px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <h2>Create Account</h2>
+
+<form onsubmit="return registerUser()">
+
+    <input type="text" id="name"
+           placeholder="Full Name" required>
+
+    <input type="email" id="email"
+           placeholder="Email" required>
+
+    <input type="text" id="username"
+           placeholder="Username" required>
+    
+    <input type="password" id="password"
+           placeholder="Password" required>
+
+    <input type="password" id="confirmPassword"
+           placeholder="Confirm Password" required>
+    
+    <select id="role" required>
+        <option value="" disabled>Select Your Role</option>
+        <option value="farmer">Continue as Farmer</option>
+        <option value="buyer">Continue as Buyer</option>
+    </select>
+<br><br>
+    <button type="submit">Register</button>
+
+</form>
+
+<p id="message"></p>
+
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html">Back to Home</a>
+
+    </div>
+
+<script>
+
+function registerUser() {
+
+    var password = document.getElementById("password").value;
+
+    var confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password != confirmPassword) {
+
+        document.getElementById("message").innerHTML =
+        "Passwords do not match!";
+
+        return false;
+    }
+
+    document.getElementById("message").innerHTML =
+    "Registration Successful!";
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>

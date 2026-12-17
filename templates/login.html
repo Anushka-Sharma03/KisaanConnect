@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .login-box {
+            background-color: white;
+            width: 300px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h2>Login</h2>
+
+       
+<form onsubmit="return loginUser()">
+
+    <input type="text" id="username"
+           placeholder="Username" required>
+
+    <input type="password" id="password"
+           placeholder="Password" required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<p id="message"></p>
+
+
+        <p>Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+
+        <a href="index.html">Back to Home</a>
+
+    </div>
+    
+<script>
+function loginUser() {
+
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+
+    if (username == "abhay" && password == "12345") {
+
+        document.getElementById("message").innerHTML =
+        "Login Successful!";
+
+    }
+    else {
+
+        document.getElementById("message").innerHTML =
+        "Invalid Username or Password!";
+
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>

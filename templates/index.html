@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Home Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+       body {
+    background-image: url("{{ url_for('static', filename='images/background.png') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+        /* Navigation Bar */
+        header {
+            background-color: #222;
+            color: white;
+            padding: 15px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Main Section */
+       
+.home {
+   
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 400px;
+    padding: 150px 20px;
+    text-align: center;
+    color: white;
+}
+
+.home h1 {
+    color: white;
+    font-size: 40px;
+}
+
+.home p {
+    color: white;
+    font-size: 20px;
+}
+        .home button {
+            background-color:green;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .home button:hover {
+            background-color: green;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+/* About Section */
+.about {
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    gap: 30px;
+   background-color:white;
+}
+
+.about img {
+    width: 40%;
+    border-radius: 10px;
+}
+
+.about-text {
+    width: 60%;
+}
+
+.about-text h2 {
+    font-size: 30px;
+}
+
+/* Services Section */
+.services {
+    text-align: center;
+    padding: 50px;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px gray;
+}
+
+.card h3 {
+    color: darkblue;
+}
+.services {
+    display: block;
+    text-align: center;
+    padding: 60px 30px;
+    color: white;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.services h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.service-intro {
+    max-width: 800px;
+    margin: 0 auto 35px;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.service-card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.service-card h3 {
+    color: white;
+    font-size: 21px;
+}
+
+.service-card p {
+    color: white;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .about {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .about img,
+    .about-text {
+        width: 100%;
+    }
+
+    .service-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}   
+
+/* Contact Section */
+.contact {
+    background-color: #e8f0fe;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact form {
+    background-color: rgba(0, 0, 0, 0.35);
+    max-width: 450px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px gray;
+}
+
+.contact input,
+.contact textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+.contact button {
+    background-color: #222;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.contact button:hover {
+    background-color: green;
+}
+.about {
+    display: block;
+    text-align: center;
+    padding: 60px 30px;
+    color: white;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.about h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.about h3 {
+    text-align: center;
+    font-size: 24px;
+    margin-top: 30px;
+}
+
+.about p {
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: 15px auto;
+}
+.contact {
+    display: block;
+    text-align: center;
+    padding: 60px 30px;
+    color: white;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.contact h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.contact p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.8;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h2>MyWebsite</h2>
+
+           <header>
+    <nav>
+        <h2>MyWebsite</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Services</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+         </header>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+   <section class="home">
+    <div class="home-content">
+
+        <h1>Welcome to FarmBridge</h1>
+
+        <p>
+            Connecting Farmers Directly to Buyers.
+            Fresh produce, fair prices and better opportunities.
+        </p>
+
+        <a href="choose-role.html">
+            <button>Get Started</button>
+        </a>
+
+    </div>
+</section>
+    
+<!-- About Section -->
+
+
+<section class="about" id="about">
+
+    <h2>About FarmBridge</h2>
+
+    <p>
+        FarmBridge is an Intelligent Farm-to-Market Network
+        designed to connect farmers directly with buyers.
+        Our platform aims to make agricultural trading
+        easier, faster and more transparent.
+    </p>
+
+    <p>
+        We help farmers showcase their crops, reach more
+        customers and get fair prices for their produce.
+        Buyers can explore fresh agricultural products,
+        compare prices and connect directly with farmers.
+    </p>
+
+    <p>
+        With smart price recommendations, bulk order
+        matching, demand forecasting and logistics support,
+        FarmBridge aims to reduce middlemen and improve
+        the agricultural supply chain.
+    </p>
+
+    <h3>Our Mission</h3>
+
+    <p>
+        To empower farmers with better market opportunities
+        and provide buyers with easy access to fresh,
+        quality agricultural products.
+    </p>
+
+    <h3>Our Vision</h3>
+
+    <p>
+        To build a smarter, fairer and more connected
+        agricultural marketplace for everyone.
+    </p>
+
+</section>
+
+
+<!-- Services Section -->
+
+<section class="services" id="services">
+
+    <h2>Our Services</h2>
+
+    <p class="service-intro">
+        FarmBridge provides smart solutions to connect
+        farmers and buyers, making agricultural trading
+        easier, faster and more transparent.
+    </p>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <h3>Direct Farmer-to-Buyer Connection</h3>
+            <p>
+                Connect farmers directly with retailers,
+                wholesalers, restaurants and consumers
+                without unnecessary middlemen.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Smart Price Recommendations</h3>
+            <p>
+                Help farmers understand market trends
+                and make better pricing decisions for
+                their agricultural products.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Bulk Order Matching</h3>
+            <p>
+                Connect farmers with buyers interested
+                in purchasing agricultural products
+                in larger quantities.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Demand Forecasting</h3>
+            <p>
+                Use demand trends to help farmers plan
+                their crops and make informed decisions
+                about future production.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Smart Logistics Support</h3>
+            <p>
+                Help coordinate the transportation
+                and delivery of fresh agricultural
+                products from farms to buyers.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Crop Listing and Marketplace</h3>
+            <p>
+                Allow farmers to display available crops,
+                quantities, quality and expected prices
+                while buyers explore available produce.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Feel free to contact us anytime!</p>
+
+    <form>
+
+        <input type="text"
+               placeholder="Enter Your Name"
+               required>
+
+        <input type="email"
+               placeholder="Enter Your Email"
+               required>
+
+        <input type="tel"
+               placeholder="Enter Your Phone Number">
+
+        <textarea rows="5"
+                  placeholder="Enter Your Message"
+                  required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright © 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
