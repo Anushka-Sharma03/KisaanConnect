@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings | KisaanConnect</title>
+</head>
+<body>
+
+    <h1>My Crop Listings</h1>
+
+    <p>Welcome, {{ session.get("name") }}!</p>
+
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('add_listing') }}">Add New Listing</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <hr>
+
+    {% if listings %}
+
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Listing ID</th>
+                    <th>Crop</th>
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>Expected Price (₹)</th>
+                    <th>Location</th>
+                    <th>Variety</th>
+                    <th>Harvest Date</th>
+                    <th>Quality Grade</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+        
+{% for listing in listings %}
+<tr>
+    <td>{{ listing.listing_id }}</td>
+    <td>{{ listing.crop_name }}</td>
+    <td>{{ listing.quantity }}</td>
+    <td>{{ listing.unit }}</td>
+    <td>{{ listing.expected_price }}</td>
+    <td>{{ listing.location }}</td>
+    <td>{{ listing.variety or "Not specified" }}</td>
+    <td>{{ listing.harvest_date or "Not specified" }}</td>
+    <td>{{ listing.quality_grade or "Not specified" }}</td>
+    <td>{{ listing.description or "Not specified" }}</td>
+    <td>{{ listing.status }}</td>
+
+    
+<td>
+    {% if listing.status == "Available" %}
+
+        <a href="{{ url_for('edit_listing', listing_id=listing.listing_id) }}">
+            <button type="button">Edit</button>
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('cancel_listing', listing_id=listing.listing_id) }}">
+
+            <button type="submit">Cancel Listing</button>
+
+        </form>
+
+    {% else %}
+        Not Available
+    {% endif %}
+</td>
+
+</tr>
+{% endfor %}
+
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>You have not published any crop listings yet.</p>
+    {% endif %}
+
+</body>
+</html>

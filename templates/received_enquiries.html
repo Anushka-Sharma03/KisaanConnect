@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Received Enquiries | KisaanConnect</title>
+</head>
+<body>
+
+    <h1>Received Purchase Enquiries</h1>
+
+    {% if enquiries %}
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Crop</th>
+                    <th>Buyer Name</th>
+                    <th>Required Quantity</th>
+                    <th>Offered Price (₹ per unit)</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for enquiry in enquiries %}
+                <tr>
+                    <td>{{ enquiry.crop_name }}</td>
+                    <td>{{ enquiry.buyer_name }}</td>
+                    <td>{{ enquiry.offered_quantity }} {{ enquiry.unit }}</td>
+                    <td>₹{{ enquiry.offered_price }}</td>
+                    <td>{{ enquiry.message or "No message" }}</td>
+                    <td>{{ enquiry.status }}</td>
+
+<td>
+    {% if enquiry.status == "Pending" %}
+        <form method="POST"
+              action="{{ url_for('respond_enquiry', enquiry_id=enquiry.enquiry_id) }}">
+
+            <button type="submit" name="action" value="Accepted">
+                Accept
+            </button>
+
+            <button type="submit" name="action" value="Rejected">
+                Reject
+            </button>
+
+        </form>
+    {% else %}
+        No action available
+    {% endif %}
+</td>                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No purchase enquiries received yet.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </p>
+
+</body>
+</html>
