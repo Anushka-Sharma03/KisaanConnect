@@ -298,39 +298,49 @@
     <body>
 
         <!-- Navigation Bar -->
-        <header>
-            <nav>
-                <h2>MyWebsite</h2>
+        <!-- Navigation Bar -->
+<header>
+    <nav>
+        <h2>MyWebsite</h2>
 
-            <header>
-        <nav>
-            <h2>MyWebsite</h2>
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
 
-            <div>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="service.html">Services</a>
-                <a href="#contact">Contact</a>
-                <{% if session.get("user_id") %}
-        <p>Welcome, {{ name }}!</p>
-        <p>Account Type: {{ role }}</p>
-        
+            {% if session.get("user_id") %}
+
+                <p>Welcome, {{ name }}!</p>
+                <p>Account Type: {{ role }}</p>
+
                 {% if role == "farmer" %}
-                    <a href="{{ url_for('my_listings') }}">My Listings</a>
-                    <a href="{{ url_for('add_listing') }}">Add Listing</a>
-                {% elif role == "buyer" %}
-                    <a href="{{ url_for('available_listings') }}">Available Listings</a>
-                {% endif %}
-        <a href="{{ url_for('logout') }}">Logout</a>
-    {% else %}
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}">Register</a>
+    <a href="{{ url_for('my_listings') }}">My Listings</a>
+    <a href="{{ url_for('add_listing') }}">Add Listing</a>
+    <a href="{{ url_for('received_enquiries') }}">Received Enquiries</a>
+    <a href="{{ url_for('mandi_prices') }}">Mandi Prices</a>
+    <a href="{{ url_for('msp_prices') }}">MSP Prices</a>
+    <a href="{{ url_for('price_comparison') }}">Price Comparison</a>
+
+    {% elif role == "buyer" %}
+        <a href="{{ url_for('available_listings') }}">Available Listings</a>
+        <a href="{{ url_for('my_enquiries') }}">My Enquiries</a>
+        <a href="{{ url_for('mandi_prices') }}">Mandi Prices</a>
+        <a href="{{ url_for('msp_prices') }}">MSP Prices</a>
+        <a href="{{ url_for('price_comparison') }}">Price Comparison</a>
     {% endif %}
-            </div>
-        </nav>
-            </header>
-            </nav>
-        </header>
+
+                <a href="{{ url_for('logout') }}">Logout</a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+
+            {% endif %}
+        </div>
+    </nav>
+</header>
 
     <!-- Home Section -->
    <section class="home">

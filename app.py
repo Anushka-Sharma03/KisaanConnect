@@ -733,8 +733,6 @@ def received_enquiries():
 
 @app.route("/respond-enquiry/<int:enquiry_id>", methods=["POST"])
 def respond_enquiry(enquiry_id):
-
-    # Only logged-in farmers can respond
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -751,26 +749,70 @@ def respond_enquiry(enquiry_id):
     if connection is None:
         return "Database connection failed.", 500
 
-    cursor = connection.cursor()
+    cursor = connection.cursor(dictionary=True)
 
     try:
-        cursor.execute(
-            """
-            UPDATE buyer_enquiries AS be
+        # Get and lock the enquiry and its produce listing
+        cursor.execute("""
+            SELECT
+                be.enquiry_id,
+                be.offered_quantity,
+                be.status AS enquiry_status,
+                pl.listing_id,
+                pl.quantity AS available_quantity,
+                pl.unit,
+                pl.status AS listing_status
+            FROM buyer_enquiries AS be
             JOIN produce_listings AS pl
                 ON be.listing_id = pl.listing_id
-            SET be.status = %s
             WHERE be.enquiry_id = %s
               AND pl.farmer_id = %s
-              AND be.status = 'Pending'
-            """,
-            (action, enquiry_id, session["user_id"])
-        )
+            FOR UPDATE
+        """, (enquiry_id, session["user_id"]))
+
+        enquiry = cursor.fetchone()
+
+        if enquiry is None:
+            connection.rollback()
+            return "Enquiry not found.", 404
+
+        if enquiry["enquiry_status"] != "Pending":
+            connection.rollback()
+            return "This enquiry has already been responded to.", 400
+
+        if action == "Accepted":
+            requested = Decimal(str(enquiry["offered_quantity"]))
+            available = Decimal(str(enquiry["available_quantity"]))
+
+            if requested <= 0 or requested > available:
+                connection.rollback()
+                return "Insufficient available quantity.", 400
+
+            remaining = available - requested
+
+            new_listing_status = (
+                "Unavailable" if remaining == 0 else "Available"
+            )
+
+            cursor.execute("""
+                UPDATE produce_listings
+                SET quantity = %s,
+                    status = %s
+                WHERE listing_id = %s
+            """, (
+                remaining,
+                new_listing_status,
+                enquiry["listing_id"]
+            ))
+
+        # Update enquiry status
+        cursor.execute("""
+            UPDATE buyer_enquiries
+            SET status = %s
+            WHERE enquiry_id = %s
+        """, (action, enquiry_id))
 
         connection.commit()
-
-        if cursor.rowcount == 0:
-            return "Enquiry not found or already responded to.", 404
 
         return redirect(url_for("received_enquiries"))
 
@@ -782,7 +824,6 @@ def respond_enquiry(enquiry_id):
     finally:
         cursor.close()
         connection.close()
-
 
 @app.route("/my-enquiries")
 def my_enquiries():
@@ -837,6 +878,124 @@ def my_enquiries():
     finally:
         cursor.close()
         connection.close()
+
+@app.route("/mandi-prices")
+def mandi_prices():
+
+    connection = get_db_connection()
+
+    if connection is None:
+        return "Database connection failed.", 500
+
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT
+                c.crop_name,
+                m.mandi_name,
+                m.district,
+                mp.variety,
+                mp.min_price,
+                mp.max_price,
+                mp.modal_price,
+                mp.price_date
+            FROM mandi_prices AS mp
+            JOIN crops AS c
+                ON mp.crop_id = c.crop_id
+            JOIN mandis AS m
+                ON mp.mandi_id = m.mandi_id
+            WHERE m.state = 'Gujarat'
+            ORDER BY mp.price_date DESC, c.crop_name ASC
+        """)
+
+        prices = cursor.fetchall()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template(
+        "mandi_prices.html",
+        prices=prices
+    )
+
+
+@app.route("/msp-prices")
+def msp_prices():
+
+    connection = get_db_connection()
+
+    if connection is None:
+        return "Database connection failed.", 500
+
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT
+                c.crop_name,
+                mr.season,
+                mr.marketing_year,
+                mr.msp_price
+            FROM msp_rates AS mr
+            JOIN crops AS c
+                ON mr.crop_id = c.crop_id
+            ORDER BY c.crop_name ASC
+        """)
+
+        msp_records = cursor.fetchall()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template(
+        "msp_prices.html",
+        msp_records=msp_records
+    )
+
+
+@app.route("/price-comparison")
+def price_comparison():
+    connection = get_db_connection()
+
+    if connection is None:
+        return "Database connection failed.", 500
+
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT
+                c.crop_name,
+                m.mandi_name,
+                mp.modal_price AS mandi_price,
+                mr.msp_price AS government_msp,
+                (mp.modal_price - mr.msp_price) AS price_difference,
+                mp.price_date
+            FROM mandi_prices AS mp
+            JOIN crops AS c
+                ON mp.crop_id = c.crop_id
+            JOIN mandis AS m
+                ON mp.mandi_id = m.mandi_id
+            LEFT JOIN msp_rates AS mr
+                ON mp.crop_id = mr.crop_id
+                AND mr.marketing_year = '2026-27'
+            WHERE m.state = 'Gujarat'
+            ORDER BY c.crop_name ASC
+        """)
+
+        comparison_records = cursor.fetchall()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template(
+        "price_comparison.html",
+        comparison_records=comparison_records
+    )
 
 
 if __name__ == "__main__":
