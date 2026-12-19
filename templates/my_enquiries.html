@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Enquiries | KisaanConnect</title>
+</head>
+<body>
+
+    <h1>My Purchase Enquiries</h1>
+
+    {% if enquiries %}
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Crop</th>
+                    <th>Farmer Name</th>
+                    <th>Required Quantity</th>
+                    <th>Offered Price (₹ per unit)</th>
+                    <th>My Message</th>
+                    <th>Status</th>
+                    <th>Submitted On</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for enquiry in enquiries %}
+                <tr>
+                    <td>{{ enquiry.crop_name }}</td>
+                    <td>{{ enquiry.farmer_name }}</td>
+                    <td>{{ enquiry.offered_quantity }} {{ enquiry.unit }}</td>
+                    <td>₹{{ enquiry.offered_price }}</td>
+                    <td>{{ enquiry.message or "No message" }}</td>
+                    <td>{{ enquiry.status }}</td>
+                    <td>{{ enquiry.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You haven't sent any purchase enquiries yet.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </p>
+
+</body>
+</html>

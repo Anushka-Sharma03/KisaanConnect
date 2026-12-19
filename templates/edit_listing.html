@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Listing | KisaanConnect</title>
+</head>
+<body>
+
+    <h1>Edit Crop Listing</h1>
+
+    <form method="POST"
+          action="{{ url_for('edit_listing', listing_id=listing.listing_id) }}">
+
+        <p>
+            <label for="crop_id">Select Crop</label>
+            <select id="crop_id" name="crop_id" required>
+                {% for crop in crops %}
+                    <option value="{{ crop.crop_id }}"
+                        {% if crop.crop_id == listing.crop_id %}selected{% endif %}>
+                        {{ crop.crop_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="variety">Crop Variety</label>
+            <input type="text" id="variety" name="variety"
+                   maxlength="100"
+                   value="{{ listing.variety or '' }}">
+        </p>
+
+        <p>
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity"
+                   min="0.01" step="0.01"
+                   value="{{ listing.quantity }}" required>
+        </p>
+
+        <p>
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit" required>
+                <option value="Kg" {% if listing.unit == "Kg" %}selected{% endif %}>Kg</option>
+                <option value="Quintal" {% if listing.unit == "Quintal" %}selected{% endif %}>Quintal</option>
+                <option value="Ton" {% if listing.unit == "Ton" %}selected{% endif %}>Ton</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="expected_price">Expected Price per Unit (₹)</label>
+            <input type="number" id="expected_price"
+                   name="expected_price" min="0.01" step="0.01"
+                   value="{{ listing.expected_price }}" required>
+        </p>
+
+        <p>
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location"
+                   maxlength="150"
+                   value="{{ listing.location }}" required>
+        </p>
+
+        <p>
+            <label for="harvest_date">Harvest Date</label>
+            <input type="date" id="harvest_date" name="harvest_date"
+                   value="{{ listing.harvest_date or '' }}">
+        </p>
+
+        <p>
+            <label for="quality_grade">Quality Grade</label>
+            <select id="quality_grade" name="quality_grade">
+                <option value="">Select Quality</option>
+                <option value="A" {% if listing.quality_grade == "A" %}selected{% endif %}>Grade A - Premium</option>
+                <option value="B" {% if listing.quality_grade == "B" %}selected{% endif %}>Grade B - Good</option>
+                <option value="C" {% if listing.quality_grade == "C" %}selected{% endif %}>Grade C - Average</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="description">Additional Description</label>
+            <textarea id="description" name="description"
+                      rows="4">{{ listing.description or '' }}</textarea>
+        </p>
+
+        <button type="submit">Update Listing</button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('my_listings') }}">Back to My Listings</a>
+    </p>
+
+</body>
+</html>
