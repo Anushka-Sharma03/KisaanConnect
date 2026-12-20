@@ -198,8 +198,14 @@ def save_mandi_prices(records):
             crop_name = CROP_ALIASES.get(
                 commodity.lower(),
                 commodity
-            )
-
+                )
+            msp_category = {
+            "wheat": "Wheat",
+            "chickpea": "Gram",
+            "maize": "Maize",
+            "bajra(pearl millet/cumbu)": "Bajra",
+            "black gram(urd beans)(whole)": "Urad"
+        }.get(crop_name.strip().lower())
             # Find existing crop
             cursor.execute(
                 """
@@ -302,23 +308,25 @@ def save_mandi_prices(records):
 
                 # Update existing price
                 cursor.execute(
-                    """
-                    UPDATE mandi_prices
-                    SET min_price = %s,
-                        max_price = %s,
-                        modal_price = %s,
-                        source = %s,
-                        fetched_at = CURRENT_TIMESTAMP
-                    WHERE price_id = %s
-                    """,
-                    (
-                        min_price,
-                        max_price,
-                        modal_price,
-                        "data.gov.in - AGMARKNET",
-                        existing_price[0]
-                    )
+                """
+                UPDATE mandi_prices
+                SET min_price = %s,
+                    max_price = %s,
+                    modal_price = %s,
+                    source = %s,
+                    fetched_at = CURRENT_TIMESTAMP,
+                    msp_category = COALESCE(msp_category, %s)
+                WHERE price_id = %s
+                """,
+                (
+                    min_price,
+                    max_price,
+                    modal_price,
+                    "data.gov.in - AGMARKNET",
+                    msp_category,
+                    existing_price[0]
                 )
+            )
 
                 updated += 1
 
@@ -326,31 +334,26 @@ def save_mandi_prices(records):
 
                 # Insert new price
                 cursor.execute(
-                    """
-                    INSERT INTO mandi_prices
-                    (
-                        crop_id,
-                        mandi_id,
-                        variety,
-                        min_price,
-                        max_price,
-                        modal_price,
-                        price_date,
-                        source
-                    )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-                    """,
-                    (
-                        crop_id,
-                        mandi_id,
-                        variety,
-                        min_price,
-                        max_price,
-                        modal_price,
-                        price_date,
-                        "data.gov.in - AGMARKNET"
-                    )
+                """
+                INSERT INTO mandi_prices (
+                    crop_id, mandi_id, variety,
+                    min_price, max_price, modal_price,
+                    price_date, source, msp_category
                 )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                """,
+                (
+                    crop_id,
+                    mandi_id,
+                    variety,
+                    min_price,
+                    max_price,
+                    modal_price,
+                    price_date,
+                    "data.gov.in - AGMARKNET",
+                    msp_category
+                )
+            )
 
                 inserted += 1
 
