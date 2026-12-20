@@ -19,9 +19,27 @@
         MSP vs Mandi Price Comparison
     </h2>
 
-    <p class="text-center text-muted">
-        Gujarat mandi prices compared with MSP for 2026-27
-    </p>
+    <form method="GET"
+      action="{{ url_for('price_comparison') }}"
+      class="mb-4">
+
+    <label for="year" class="form-label">
+        MSP Marketing Year
+    </label>
+
+    <select id="year" name="year" class="form-select">
+        {% for year in years %}
+            <option value="{{ year }}"
+                {% if year == selected_year %}selected{% endif %}>
+                {{ year }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-success mt-3">
+        Compare Prices
+    </button>
+</form>
 
     <div class="table-responsive">
 

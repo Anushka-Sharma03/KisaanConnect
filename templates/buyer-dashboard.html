@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buyer Dashboard | KisaanConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f0f5ef;
+        }
+
+        header {
+            background: #245b35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background: #183d25;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 12px;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 240px;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #245b35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>KisaanConnect</h1>
+        <h2>Buyer Dashboard</h2>
+        <p>Find fresh crops directly from farmers!</p>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('buyer_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <main class="container">
+        <h2>Buyer Services</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Browse Crops</h3>
+                <p>Explore produce listed by farmers.</p>
+                <a class="btn" href="{{ url_for('available_listings') }}">
+                    Browse Now
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>My Enquiries</h3>
+                <p>Track your enquiries.</p>
+                <a class="btn" href="{{ url_for('my_enquiries') }}">
+                    View Enquiries
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Market Prices</h3>
+                <p>Check the latest mandi prices.</p>
+                <a class="btn" href="{{ url_for('mandi_prices') }}">
+                    Check Prices
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>MSP Comparison</h3>
+                <p>Compare market prices with MSP.</p>
+                <a class="btn" href="{{ url_for('price_comparison') }}">
+                    Compare Prices
+                </a>
+            </div>
+            <div class="card">
+                <h3>Post Requirement</h3>
+                <p>Publish a crop requirement for farmers.</p>
+                <a class="btn" href="{{ url_for('post_requirement') }}">
+                    Post Requirement
+                </a>
+</div>
+        </div>
+    </main>
+</body>
+</html>

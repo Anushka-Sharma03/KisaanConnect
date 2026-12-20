@@ -879,11 +879,13 @@ def my_enquiries():
         cursor.close()
         connection.close()
 
+
 @app.route("/mandi-prices")
 def mandi_prices():
+    crop_id = request.args.get("crop_id", type=int)
+    district = request.args.get("district", "").strip()
 
     connection = get_db_connection()
-
     if connection is None:
         return "Database connection failed.", 500
 
@@ -891,24 +893,45 @@ def mandi_prices():
 
     try:
         cursor.execute("""
-            SELECT
-                c.crop_name,
-                m.mandi_name,
-                m.district,
-                mp.variety,
-                mp.min_price,
-                mp.max_price,
-                mp.modal_price,
-                mp.price_date
-            FROM mandi_prices AS mp
-            JOIN crops AS c
-                ON mp.crop_id = c.crop_id
-            JOIN mandis AS m
-                ON mp.mandi_id = m.mandi_id
+            SELECT DISTINCT c.crop_id, c.crop_name
+            FROM crops c
+            JOIN mandi_prices mp ON c.crop_id = mp.crop_id
+            JOIN mandis m ON mp.mandi_id = m.mandi_id
             WHERE m.state = 'Gujarat'
-            ORDER BY mp.price_date DESC, c.crop_name ASC
+            ORDER BY c.crop_name
         """)
+        crops = cursor.fetchall()
 
+        cursor.execute("""
+            SELECT DISTINCT district
+            FROM mandis
+            WHERE state = 'Gujarat'
+            ORDER BY district
+        """)
+        districts = cursor.fetchall()
+
+        query = """
+            SELECT c.crop_name, m.mandi_name, m.district,
+                   mp.variety, mp.min_price, mp.max_price,
+                   mp.modal_price, mp.price_date
+            FROM mandi_prices mp
+            JOIN crops c ON mp.crop_id = c.crop_id
+            JOIN mandis m ON mp.mandi_id = m.mandi_id
+            WHERE m.state = 'Gujarat'
+        """
+        params = []
+
+        if crop_id is not None:
+            query += " AND c.crop_id = %s"
+            params.append(crop_id)
+
+        if district:
+            query += " AND m.district = %s"
+            params.append(district)
+
+        query += " ORDER BY mp.price_date DESC, c.crop_name ASC"
+
+        cursor.execute(query, tuple(params))
         prices = cursor.fetchall()
 
     finally:
@@ -917,7 +940,11 @@ def mandi_prices():
 
     return render_template(
         "mandi_prices.html",
-        prices=prices
+        prices=prices,
+        crops=crops,
+        districts=districts,
+        selected_crop=crop_id,
+        selected_district=district
     )
 
 
@@ -955,9 +982,139 @@ def msp_prices():
         msp_records=msp_records
     )
 
-
 @app.route("/price-comparison")
 def price_comparison():
+    connection = get_db_connection()
+    if connection is None:
+        return "Database connection failed.", 500
+
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT DISTINCT marketing_year
+            FROM msp_rates
+            ORDER BY marketing_year DESC
+        """)
+        years = [row["marketing_year"] for row in cursor.fetchall()]
+
+        selected_year = request.args.get("year") or (
+            years[0] if years else ""
+        )
+
+        cursor.execute("""
+            SELECT
+                c.crop_name,
+                mp.variety,
+                m.mandi_name,
+                m.district,
+                mp.modal_price AS mandi_price,
+                mr.msp_price AS government_msp,
+                mp.modal_price - mr.msp_price AS price_difference,
+                mp.price_date
+            FROM mandi_prices mp
+            JOIN crops c ON mp.crop_id = c.crop_id
+            JOIN mandis m ON mp.mandi_id = m.mandi_id
+            LEFT JOIN msp_rates mr
+    ON mp.crop_id = mr.crop_id
+    AND mr.marketing_year = %s
+    AND mr.msp_category = mp.msp_category
+            WHERE m.state = 'Gujarat'
+            ORDER BY c.crop_name, mp.price_date DESC
+        """, (selected_year,))
+
+        comparison_records = cursor.fetchall()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template(
+        "price_comparison.html",
+        comparison_records=comparison_records,
+        years=years,
+        selected_year=selected_year
+    )
+
+@app.route("/farmer-dashboard")
+def farmer_dashboard():
+    return render_template("farmer-dashboard.html")
+
+
+@app.route("/buyer-dashboard")
+def buyer_dashboard():
+    return render_template("buyer-dashboard.html")
+@app.route("/post-requirement", methods=["GET", "POST"])
+def post_requirement():
+    connection = get_db_connection()
+
+    if connection is None:
+        return "Database connection failed.", 500
+
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT crop_id, crop_name
+            FROM crops
+            ORDER BY crop_name
+        """)
+        crops = cursor.fetchall()
+
+        if request.method == "POST":
+            buyer_id = session.get("user_id")
+
+            if buyer_id is None:
+                return redirect(url_for("login"))
+
+            crop_id = request.form.get("crop_id", type=int)
+            quantity = request.form.get("quantity", type=float)
+            unit = request.form.get("unit")
+            price = request.form.get("expected_price") or None
+            location = request.form.get("location", "").strip()
+            required_date = request.form.get("required_date")
+            description = request.form.get("description", "").strip()
+
+            if (
+                not crop_id
+                or quantity is None
+                or quantity <= 0
+                or unit not in {"Kg", "Quintal", "Ton"}
+                or not location
+                or not required_date
+            ):
+                return render_template(
+                    "post_requirement.html",
+                    crops=crops,
+                    message="Please enter valid required details."
+                )
+
+            cursor.execute("""
+                INSERT INTO buyer_requirements (
+                    buyer_id, crop_id, quantity, unit,
+                    expected_price, location,
+                    required_date, description
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            """, (
+                buyer_id, crop_id, quantity, unit,
+                price, location, required_date, description
+            ))
+
+            connection.commit()
+            return redirect(url_for("buyer_dashboard"))
+
+        return render_template(
+            "post_requirement.html",
+            crops=crops
+        )
+
+    finally:
+        cursor.close()
+        connection.close()
+
+@app.route("/buyer-requirements")
+def buyer_requirements():
     connection = get_db_connection()
 
     if connection is None:
@@ -968,36 +1125,32 @@ def price_comparison():
     try:
         cursor.execute("""
             SELECT
+                br.requirement_id,
                 c.crop_name,
-                m.mandi_name,
-                mp.modal_price AS mandi_price,
-                mr.msp_price AS government_msp,
-                (mp.modal_price - mr.msp_price) AS price_difference,
-                mp.price_date
-            FROM mandi_prices AS mp
-            JOIN crops AS c
-                ON mp.crop_id = c.crop_id
-            JOIN mandis AS m
-                ON mp.mandi_id = m.mandi_id
-            LEFT JOIN msp_rates AS mr
-                ON mp.crop_id = mr.crop_id
-                AND mr.marketing_year = '2026-27'
-            WHERE m.state = 'Gujarat'
-            ORDER BY c.crop_name ASC
+                u.name AS buyer_name,
+                br.quantity,
+                br.unit,
+                br.expected_price,
+                br.location,
+                br.required_date,
+                br.description
+            FROM buyer_requirements br
+            JOIN crops c ON br.crop_id = c.crop_id
+            JOIN users u ON br.buyer_id = u.user_id
+            WHERE br.status = 'Open'
+            ORDER BY br.created_at DESC
         """)
 
-        comparison_records = cursor.fetchall()
+        requirements = cursor.fetchall()
 
     finally:
         cursor.close()
         connection.close()
 
     return render_template(
-        "price_comparison.html",
-        comparison_records=comparison_records
+        "buyer_requirements.html",
+        requirements=requirements
     )
 
-
 if __name__ == "__main__":
-
     app.run(debug=True)
