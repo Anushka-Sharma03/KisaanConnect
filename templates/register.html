@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Registration Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Account | KisaanConnect</title>
 
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background-color: lightblue;
             text-align: center;
         }
@@ -19,10 +20,12 @@
             border-radius: 10px;
         }
 
-        input {
-            width: 90%;
+        input,
+        select {
+            box-sizing: border-box;
+            width: 100%;
             padding: 10px;
-            margin: 8px;
+            margin: 8px 0;
         }
 
         button {
@@ -36,72 +39,67 @@
 </head>
 
 <body>
-
-    <div class="register-box">
-
+    <main class="register-box">
         <h2>Create Account</h2>
 
-<form onsubmit="return registerUser()">
+    <form method="POST" action="{{ url_for('register') }}">
+    <input
+        type="text"
+        name="name"
+        placeholder="Full Name"
+        autocomplete="name"
+        required
+    >
 
-    <input type="text" id="name"
-           placeholder="Full Name" required>
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        autocomplete="email"
+        required
+    >
 
-    <input type="email" id="email"
-           placeholder="Email" required>
+    <input
+        type="tel"
+        name="phone"
+        placeholder="Phone Number"
+        autocomplete="tel"
+        required
+    >
 
-    <input type="text" id="username"
-           placeholder="Username" required>
-    
-    <input type="password" id="password"
-           placeholder="Password" required>
+    <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        autocomplete="new-password"
+        required
+    >
 
-    <input type="password" id="confirmPassword"
-           placeholder="Confirm Password" required>
-    
-    <select id="role" required>
-        <option value="" disabled>Select Your Role</option>
+    <input
+        type="password"
+        name="confirm_password"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+        required
+    >
+
+    <select name="role" required>
+        <option value="" disabled selected>Select Your Role</option>
         <option value="farmer">Continue as Farmer</option>
         <option value="buyer">Continue as Buyer</option>
     </select>
-<br><br>
+
     <button type="submit">Register</button>
-
 </form>
-
-<p id="message"></p>
-
-
-        <p>Already have an account?
-            <a href="login.html">Login</a>
+        {% if message %}
+        <p>{{ message }}</p>
+        {% endif %}
+        <p>
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
         </p>
 
-        <a href="index.html">Back to Home</a>
-
-    </div>
-
-<script>
-
-function registerUser() {
-
-    var password = document.getElementById("password").value;
-
-    var confirmPassword = document.getElementById("confirmPassword").value;
-
-    if (password != confirmPassword) {
-
-        document.getElementById("message").innerHTML =
-        "Passwords do not match!";
-
-        return false;
-    }
-
-    document.getElementById("message").innerHTML =
-    "Registration Successful!";
-
-    return false;
-}
-
-</script>
-
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </main>
 </body>
 </html>

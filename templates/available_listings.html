@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Crops | KisaanConnect</title>
+</head>
+<body>
+
+    <h1>Available Crop Listings</h1>
+
+    <p>Welcome, {{ session.get("name") }}!</p>
+
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <hr>
+
+    <!-- Crop Search -->
+    
+
+<form method="GET" action="{{ url_for('available_listings') }}">
+
+    <label for="crop_search">Search Crop:</label>
+    <input
+        type="text"
+        id="crop_search"
+        name="crop"
+        placeholder="Enter crop name"
+        value="{{ search_crop }}"
+    >
+
+    <label for="location_search">Location:</label>
+    <input
+        type="text"
+        id="location_search"
+        name="location"
+        placeholder="Enter location"
+        value="{{ search_location }}"
+    >
+
+    <label for="sort">Sort by Price:</label>
+    <select id="sort" name="sort">
+        <option value="low"
+            {% if sort_order == "low" %}selected{% endif %}>
+            Lowest to Highest
+        </option>
+
+        <option value="high"
+            {% if sort_order == "high" %}selected{% endif %}>
+            Highest to Lowest
+        </option>
+    </select>
+
+    <button type="submit">Search</button>
+
+    <a href="{{ url_for('available_listings') }}">Clear</a>
+
+</form>
+
+    <br>
+
+    {% if listings %}
+
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Crop</th>
+                    <th>Variety</th>
+                    <th>Harvest Date</th>
+                    <th>Quality Grade</th>
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>Expected Price (₹)</th>
+                    <th>Location</th>
+                    <th>Farmer</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for listing in listings %}
+                <tr>
+                    <td>{{ listing.crop_name }}</td>
+                    <td>{{ listing.variety or "Not specified" }}</td>
+                    <td>{{ listing.harvest_date or "Not specified" }}</td>
+                    <td>{{ listing.quality_grade or "Not specified" }}</td>
+                    <td>{{ listing.quantity }}</td>
+                    <td>{{ listing.unit }}</td>
+                    <td>{{ listing.expected_price }}</td>
+                    <td>{{ listing.location }}</td>
+                    <td>{{ listing.farmer_name }}</td>
+                    <td>
+                    <a href="{{ url_for('send_enquiry', listing_id=listing.listing_id) }}">Send Enquiry</a>
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <p>No matching crops are currently available.</p>
+
+    {% endif %}
+
+</body>
+</html>
