@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}My Profile | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-3">
+        <a href="{{ url_for('home') }}" class="text-decoration-none small fw-medium text-forest">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="kc-card p-4 bg-white">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pb-3 mb-4 border-bottom">
+                    <div>
+                        <h1 class="h4 fw-bold text-forest mb-1">My Profile</h1>
+                        <p class="small text-muted-kc mb-0">
+                            Keep your contact and location details updated so trade partners can reach you once a deal is accepted.
+                        </p>
+                    </div>
+                    <div class="text-sm-end">
+                        <span class="badge bg-sage text-forest px-3 py-2 rounded-pill">
+                            {{ user.role | capitalize }} Account
+                        </span>
+                        {% if user.created_at %}
+                            <div class="small text-muted-kc mt-1">
+                                Joined {{ user.created_at.strftime('%d %b %Y') }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('profile') }}">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="profName" class="form-label small fw-medium">Full Name *</label>
+                            <input type="text" id="profName" name="name" class="form-control" value="{{ user.name or '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="profPhone" class="form-label small fw-medium">Phone Number (10 digits) *</label>
+                            <input type="tel" id="profPhone" name="phone" class="form-control" value="{{ user.phone or '' }}" maxlength="10" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="profEmail" class="form-label small fw-medium">Email Address *</label>
+                        <input type="email" id="profEmail" name="email" class="form-control" value="{{ user.email or '' }}" required>
+                    </div>
+
+                    <hr class="my-4">
+                    <h2 class="h6 fw-bold text-forest mb-3">Location Details (Gujarat)</h2>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="profState" class="form-label small fw-medium">State</label>
+                            <input type="text" id="profState" name="state" class="form-control" value="{{ user.state or 'Gujarat' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="profDistrict" class="form-label small fw-medium">District</label>
+                            <input type="text" id="profDistrict" name="district" list="profileDistricts" class="form-control" value="{{ user.district or '' }}" placeholder="e.g. Ahmedabad, Rajkot, Surat">
+                            <datalist id="profileDistricts">
+                                <option value="Ahmedabad"><option value="Amreli"><option value="Anand"><option value="Aravalli">
+                                <option value="Banaskantha"><option value="Bharuch"><option value="Bhavnagar"><option value="Botad">
+                                <option value="Chhota Udepur"><option value="Dahod"><option value="Dang"><option value="Devbhumi Dwarka">
+                                <option value="Gandhinagar"><option value="Gir Somnath"><option value="Jamnagar"><option value="Junagadh">
+                                <option value="Kheda"><option value="Kutch"><option value="Mahisagar"><option value="Mehsana">
+                                <option value="Morbi"><option value="Narmada"><option value="Navsari"><option value="Panchmahal">
+                                <option value="Patan"><option value="Porbandar"><option value="Rajkot"><option value="Sabarkantha">
+                                <option value="Surat"><option value="Surendranagar"><option value="Tapi"><option value="Vadodara">
+                                <option value="Valsad"><option value="Vav-Tharad">
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="profVillage" class="form-label small fw-medium">Village / Town / Area</label>
+                            <input type="text" id="profVillage" name="village" class="form-control" value="{{ user.village or '' }}" placeholder="e.g. Sanand, Unjha, Gondal">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="profPincode" class="form-label small fw-medium">Pincode (6 digits)</label>
+                            <input type="text" id="profPincode" name="pincode" class="form-control" value="{{ user.pincode or '' }}" maxlength="6" placeholder="e.g. 380008">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary rounded-2 px-3">Cancel</a>
+                        <button type="submit" class="btn btn-primary rounded-2 px-4">
+                            <i class="bi bi-check2 me-1"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

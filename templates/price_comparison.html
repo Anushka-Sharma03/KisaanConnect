@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Mandi vs. MSP Comparison | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Header & Navigation -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+        <div>
+            <a href="{{ url_for('home') }}" class="text-decoration-none small fw-medium text-forest d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>{% if session.get("user_id") %}Back to Dashboard{% else %}Back to Home{% endif %}
+            </a>
+            <h1 class="h4 fw-bold text-forest mb-1">Gujarat Mandi vs. Government MSP</h1>
+            <p class="small text-muted-kc mb-0">
+                Compare Gujarat APMC modal prices directly against official MSP benchmarks to spot fair-price gaps (<strong>₹ / Quintal</strong>).
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">Mandi Prices</a>
+            <a href="{{ url_for('msp_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">MSP Rates</a>
+        </div>
+    </div>
+
+    <!-- Marketing Year Filter -->
+    <div class="kc-card p-3 p-md-4 bg-white mb-4">
+        <form method="GET" action="{{ url_for('price_comparison') }}" class="row g-3 align-items-end">
+            <div class="col-sm-6 col-md-4">
+                <label for="yearSelect" class="form-label small fw-medium text-muted-kc mb-1">MSP Marketing Year</label>
+                <select id="yearSelect" name="year" class="form-select" onchange="this.form.submit()">
+                    {% for yr in years %}
+                        <option value="{{ yr }}" {% if yr == selected_year %}selected{% endif %}>{{ yr }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-8 d-flex flex-wrap align-items-center justify-content-md-end gap-2 small">
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">Above MSP</span>
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1">Below MSP</span>
+                <span class="badge bg-light text-muted border px-2 py-1">No MSP Declared</span>
+            </div>
+        </form>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="kc-card bg-white overflow-hidden">
+        <div class="p-3 px-md-4 border-bottom d-flex justify-content-between align-items-center">
+            <span class="small fw-semibold text-forest">
+                {{ comparison_records | length }} Gujarat market entries{% if selected_year %} &middot; MSP Year {{ selected_year }}{% endif %}
+            </span>
+            <span class="badge bg-sage text-forest rounded-pill">Unit: ₹ / Quintal</span>
+        </div>
+
+        {% if comparison_records %}
+            <div class="table-responsive">
+                <table class="table table-kc table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Crop &amp; Variety</th>
+                            <th>Mandi &amp; District</th>
+                            <th class="text-end">Mandi Modal</th>
+                            <th class="text-end">Govt. MSP</th>
+                            <th class="text-end">Difference</th>
+                            <th class="pe-4 text-end">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in comparison_records %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-semibold text-forest">{{ row.crop_name }}</div>
+                                    <div class="small text-muted-kc">{{ row.variety or 'Standard' }}</div>
+                                </td>
+                                <td>
+                                    <div class="small fw-medium">{{ row.mandi_name }}</div>
+                                    <div class="small text-muted-kc">{{ row.district }}</div>
+                                </td>
+                                <td class="text-end fw-semibold">₹{{ "%.2f"|format(row.mandi_price) }}</td>
+                                <td class="text-end small">
+                                    {% if row.government_msp is not none %}
+                                        ₹{{ "%.2f"|format(row.government_msp) }}
+                                    {% else %}
+                                        <span class="text-muted-kc">—</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if row.price_difference is not none %}
+                                        {% if row.price_difference > 0 %}
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                                +₹{{ "%.2f"|format(row.price_difference) }}
+                                            </span>
+                                        {% elif row.price_difference < 0 %}
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                                -₹{{ "%.2f"|format(row.price_difference | abs) }}
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary-subtle text-secondary border">At MSP</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="badge bg-light text-muted border">No MSP</span>
+                                    {% endif %}
+                                </td>
+                                <td class="pe-4 text-end small text-muted-kc text-nowrap">{{ row.price_date }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center small text-muted-kc">
+                No comparison data found for the selected marketing year.
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

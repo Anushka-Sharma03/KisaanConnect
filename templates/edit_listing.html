@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Edit Listing | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-3">
+        <a href="{{ url_for('my_listings') }}" class="text-decoration-none small fw-medium text-forest">
+            <i class="bi bi-arrow-left me-1"></i>Back to My Listings
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="kc-card p-4 bg-white">
+                <div class="pb-3 mb-4 border-bottom">
+                    <h1 class="h4 fw-bold text-forest mb-1">Edit Crop Listing #{{ listing.listing_id }}</h1>
+                    <p class="small text-muted-kc mb-0">Update your quantity, asking price, or regional batch target.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('edit_listing', listing_id=listing.listing_id) }}">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="editCrop" class="form-label small fw-medium">Crop *</label>
+                            <select id="editCrop" name="crop_id" class="form-select" required>
+                                {% for crop in crops %}
+                                    <option value="{{ crop.crop_id }}" {% if crop.crop_id == listing.crop_id %}selected{% endif %}>
+                                        {{ crop.crop_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editVariety" class="form-label small fw-medium">Variety</label>
+                            <input type="text" id="editVariety" name="variety" class="form-control" value="{{ listing.variety or '' }}" maxlength="100">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="editQty" class="form-label small fw-medium">Quantity *</label>
+                            <input type="number" id="editQty" name="quantity" class="form-control" step="0.01" min="0.01" value="{{ listing.quantity }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="editUnit" class="form-label small fw-medium">Unit *</label>
+                            <select id="editUnit" name="unit" class="form-select" required>
+                                <option value="Kg" {% if listing.unit == 'Kg' %}selected{% endif %}>Kg</option>
+                                <option value="Quintal" {% if listing.unit == 'Quintal' %}selected{% endif %}>Quintal</option>
+                                <option value="Ton" {% if listing.unit == 'Ton' %}selected{% endif %}>Ton</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="editPrice" class="form-label small fw-medium">Expected Price (₹) *</label>
+                            <input type="number" id="editPrice" name="expected_price" class="form-control" step="0.01" min="0.01" value="{{ listing.expected_price }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="editLocation" class="form-label small fw-medium">District / Town *</label>
+                            <input type="text" id="editLocation" name="location" class="form-control" value="{{ listing.location }}" maxlength="150" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="editGrade" class="form-label small fw-medium">Quality Grade</label>
+                            <select id="editGrade" name="quality_grade" class="form-select">
+                                <option value="" {% if not listing.quality_grade %}selected{% endif %}>Not specified</option>
+                                <option value="A" {% if listing.quality_grade == 'A' %}selected{% endif %}>Grade A</option>
+                                <option value="B" {% if listing.quality_grade == 'B' %}selected{% endif %}>Grade B</option>
+                                <option value="C" {% if listing.quality_grade == 'C' %}selected{% endif %}>Grade C</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="editHarvest" class="form-label small fw-medium">Harvest Date</label>
+                            <input type="date" id="editHarvest" name="harvest_date" class="form-control" value="{{ listing.harvest_date or '' }}">
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 bg-butter border mb-3">
+                        <label for="editPoolQty" class="form-label small fw-bold text-forest mb-1">
+                            <i class="bi bi-truck me-1"></i>Regional Bulk Pool Target (Optional)
+                        </label>
+                        <input type="number" id="editPoolQty" name="target_pool_qty" class="form-control form-control-sm" step="0.01" min="0.01" value="{{ listing.target_pool_qty or '' }}" placeholder="Leave blank for standard sale">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="editDesc" class="form-label small fw-medium">Description</label>
+                        <textarea id="editDesc" name="description" rows="3" class="form-control">{{ listing.description or '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('my_listings') }}" class="btn btn-outline-secondary rounded-2 px-3">Cancel</a>
+                        <button type="submit" class="btn btn-primary rounded-2 px-4">Save Updates</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

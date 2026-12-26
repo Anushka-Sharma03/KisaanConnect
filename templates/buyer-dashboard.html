@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Buyer Dashboard | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Top Workspace Header -->
+    <div class="kc-card p-4 mb-4 bg-white">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="small text-muted-kc mb-1">
+                    <span class="badge bg-butter text-forest me-2">Buyer Workspace</span>
+                    Gujarat Direct Procurement
+                </div>
+                <h1 class="h4 fw-bold text-forest mb-1">
+                    Welcome, {{ session.get("name", "Buyer") }}
+                </h1>
+                <p class="small text-muted-kc mb-0">
+                    Compare farmer prices against live Gujarat mandi rates, join regional crop bookings, and manage your bulk demands.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('post_requirement') }}" class="btn btn-wheat px-3 rounded-2 text-nowrap">
+                    <i class="bi bi-clipboard2-plus me-1"></i>Post Requirement
+                </a>
+                <a href="{{ url_for('available_listings') }}" class="btn btn-outline-primary px-3 rounded-2 text-nowrap">
+                    Browse Crops
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Database KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('available_listings') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Available Crops</span>
+                    <i class="bi bi-shop text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.available_crops }}</div>
+                <div class="small text-muted-kc">Browse &amp; compare <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('my_enquiries') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">My Bookings</span>
+                    <i class="bi bi-chat-left-text text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.total_enquiries }}</div>
+                <div class="small text-muted-kc">Track enquiry status <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('my_enquiries') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-sage">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Accepted Deals</span>
+                    <i class="bi bi-check2-circle text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.accepted_enquiries }}</div>
+                <div class="small text-muted-kc">View farmer contacts <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('my_requirements') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Open Requirements</span>
+                    <i class="bi bi-clipboard-check text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.open_requirements }}</div>
+                <div class="small text-muted-kc">Review farmer offers <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Gujarat Crop Search Bar -->
+    <div class="kc-card p-4 mb-4 bg-white">
+        <h2 class="h6 fw-bold text-forest mb-3">Quick Search Available Crops in Gujarat</h2>
+        <form action="{{ url_for('available_listings') }}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="dashCrop" class="form-label small text-muted-kc mb-1">Crop Name</label>
+                <input type="text" id="dashCrop" name="crop" list="buyerCrops" class="form-control" placeholder="e.g. Wheat, Cotton, Tomato">
+                <datalist id="buyerCrops">
+                    <option value="Wheat"><option value="Cotton"><option value="Groundnut"><option value="Tomato">
+                    <option value="Potato"><option value="Onion"><option value="Castor Seed"><option value="Bajra">
+                    <option value="Rice"><option value="Maize"><option value="Chickpea"><option value="Garlic">
+                </datalist>
+            </div>
+            <div class="col-md-4">
+                <label for="dashLocation" class="form-label small text-muted-kc mb-1">Gujarat District / Town</label>
+                <input type="text" id="dashLocation" name="location" list="buyerDistricts" class="form-control" placeholder="e.g. Rajkot, Valsad, Tapi">
+                <datalist id="buyerDistricts">
+                    <option value="Ahmedabad"><option value="Rajkot"><option value="Surat"><option value="Vadodara">
+                    <option value="Anand"><option value="Mehsana"><option value="Bhavnagar"><option value="Jamnagar">
+                    <option value="Junagadh"><option value="Gandhinagar"><option value="Valsad"><option value="Tapi">
+                </datalist>
+            </div>
+            <div class="col-md-2">
+                <label for="dashSort" class="form-label small text-muted-kc mb-1">Sort Price</label>
+                <select id="dashSort" name="sort" class="form-select">
+                    <option value="low">Low to High</option>
+                    <option value="high">High to Low</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary rounded-2">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Market Intelligence Strip -->
+    <div class="kc-card p-4 bg-white">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h2 class="h6 fw-bold text-forest mb-1">Gujarat Market Intelligence</h2>
+                <p class="small text-muted-kc mb-0">
+                    Verify live APMC mandi prices and MSP rates before sending an offer to a farmer.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">
+                    <i class="bi bi-shop-window me-1"></i>Mandi Prices
+                </a>
+                <a href="{{ url_for('msp_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">
+                    <i class="bi bi-shield-check me-1"></i>MSP Rates
+                </a>
+                <a href="{{ url_for('price_comparison') }}" class="btn btn-primary btn-sm px-3 rounded-2">
+                    <i class="bi bi-bar-chart-line me-1"></i>Mandi vs. MSP
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

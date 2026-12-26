@@ -1,92 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Login | KisaanConnect{% endblock %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login Page</title>
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-7 col-lg-5 col-xl-4">
+            <div class="kc-card p-4 p-md-4 bg-white">
+                <div class="mb-4">
+                    <h1 class="h4 fw-bold text-forest mb-1">Sign in to KisaanConnect</h1>
+                    <p class="small text-muted-kc mb-0">Use your registered email or phone number.</p>
+                </div>
 
-    <style>
-        body {
-            font-family: Arial;
-            background-color: lightblue;
-            text-align: center;
-        }
+                {% if message %}
+                    <div class="alert alert-danger py-2 small rounded-2 mb-3" role="alert">
+                        <i class="bi bi-exclamation-circle me-1"></i>{{ message }}
+                    </div>
+                {% endif %}
 
-        .login-box {
-            background-color: white;
-            width: 300px;
-            margin: 100px auto;
-            padding: 30px;
-            border-radius: 10px;
-        }
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="mb-3">
+                        <label for="loginId" class="form-label small fw-medium">Email or Phone Number</label>
+                        <input
+                            type="text"
+                            id="loginId"
+                            name="login_id"
+                            class="form-control"
+                            placeholder="e.g. raju@gmail.com or 9876543210"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
 
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 10px;
-        }
+                    <div class="mb-4">
+                        <label for="loginPassword" class="form-label small fw-medium">Password</label>
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
 
-        button {
-            background-color: black;
-            color: white;
-            padding: 10px 25px;
-            border: none;
-            cursor: pointer;
-        }
-    </style>
-</head>
+                    <button type="submit" class="btn btn-primary w-100 rounded-2 py-2 fw-medium">
+                        Login
+                    </button>
+                </form>
 
-<body>
+                <hr class="my-4">
 
-    <div class="login-box">
-
-        <h2>Login</h2>
-
-       
-<form onsubmit="return loginUser()">
-
-    <input type="text" id="username"
-           placeholder="Username" required>
-
-    <input type="password" id="password"
-           placeholder="Password" required>
-
-    <button type="submit">Login</button>
-
-</form>
-
-<p id="message"></p>
-
-
-        <p>Don't have an account?
-            <a href="register.html">Register</a>
-        </p>
-
-        <a href="index.html">Back to Home</a>
-
+                <p class="small text-center text-muted-kc mb-0">
+                    New to KisaanConnect?
+                    <a href="{{ url_for('register') }}" class="fw-semibold text-decoration-none">Create an account</a>
+                </p>
+            </div>
+        </div>
     </div>
-    
-<script>
-function loginUser() {
-
-    var username = document.getElementById("username").value;
-    var password = document.getElementById("password").value;
-
-    if (username == "abhay" && password == "12345") {
-
-        document.getElementById("message").innerHTML =
-        "Login Successful!";
-
-    }
-    else {
-
-        document.getElementById("message").innerHTML =
-        "Invalid Username or Password!";
-
-    }
-
-    return false;
-}
-</script>
-
-</body>
-</html>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+/* =========================================================
+   KisaanConnect — Clean Agri-Trade Design System
+   Bootstrap 5 First + Minimal Custom Overrides
+   ========================================================= */
+
+:root {
+    --kc-forest: #1B4332;
+    --kc-forest-dark: #133024;
+    --kc-forest-light: #2D6A4F;
+    --kc-sage: #EDF5F0;
+    --kc-wheat: #E9B44C;
+    --kc-wheat-hover: #DDA335;
+    --kc-butter: #FDF8EB;
+    --kc-bg: #F6F7F5;
+    --kc-surface: #FFFFFF;
+    --kc-border: #E2E8E4;
+    --kc-text: #1A2421;
+    --kc-muted: #5C6B64;
+
+    /* Bootstrap 5 Variable Overrides */
+    --bs-primary: var(--kc-forest);
+    --bs-primary-rgb: 27, 67, 50;
+    --bs-body-bg: var(--kc-bg);
+    --bs-body-color: var(--kc-text);
+    --bs-border-color: var(--kc-border);
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --bs-link-color: var(--kc-forest);
+    --bs-link-hover-color: var(--kc-forest-light);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* Primary Buttons */
+.btn-primary {
+    --bs-btn-bg: var(--kc-forest);
+    --bs-btn-border-color: var(--kc-forest);
+    --bs-btn-hover-bg: var(--kc-forest-light);
+    --bs-btn-hover-border-color: var(--kc-forest-light);
+    --bs-btn-active-bg: var(--kc-forest-dark);
+    --bs-btn-active-border-color: var(--kc-forest-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--kc-forest);
+    --bs-btn-border-color: var(--kc-forest);
+    --bs-btn-hover-bg: var(--kc-forest);
+    --bs-btn-hover-border-color: var(--kc-forest);
+}
+
+/* Accent Action Button */
+.btn-wheat {
+    background-color: var(--kc-wheat);
+    color: var(--kc-forest-dark);
+    border: 1px solid var(--kc-wheat);
+    font-weight: 600;
+}
+
+.btn-wheat:hover {
+    background-color: var(--kc-wheat-hover);
+    border-color: var(--kc-wheat-hover);
+    color: var(--kc-forest-dark);
+}
+
+/* Brand Utility Helpers */
+.bg-forest { background-color: var(--kc-forest) !important; }
+.bg-sage { background-color: var(--kc-sage) !important; }
+.bg-butter { background-color: var(--kc-butter) !important; }
+.text-forest { color: var(--kc-forest) !important; }
+.text-wheat { color: var(--kc-wheat) !important; }
+.text-muted-kc { color: var(--kc-muted) !important; }
+
+/* Navbar */
+.navbar-kc {
+    background-color: var(--kc-forest);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-kc .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 500;
+    font-size: 0.93rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar-kc .nav-link:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-kc .nav-link.active {
+    color: var(--kc-wheat);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-kc .dropdown-menu {
+    border: 1px solid var(--kc-border);
+    box-shadow: 0 10px 24px rgba(19, 48, 36, 0.12);
+}
+
+.navbar-kc .dropdown-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--kc-text);
+}
+
+.navbar-kc .dropdown-item:hover,
+.navbar-kc .dropdown-item:focus {
+    background-color: var(--kc-sage);
+    color: var(--kc-forest);
+}
+
+/* Clean Surface Cards & Tables */
+.kc-card {
+    background-color: var(--kc-surface);
+    border: 1px solid var(--kc-border);
+    border-radius: 0.75rem;
+}
+
+.kc-card-link {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kc-card-link:hover {
+    border-color: var(--kc-forest-light);
+    box-shadow: 0 6px 18px rgba(27, 67, 50, 0.07);
+}
+
+.table-kc thead th {
+    background-color: #F2F5F3;
+    color: var(--kc-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--kc-border);
+    white-space: nowrap;
+}
+
+.table-kc tbody td {
+    vertical-align: middle;
+    border-color: var(--kc-border);
+}
+
+/* Form Focus Ring */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--kc-forest-light);
+    box-shadow: 0 0 0 0.2rem rgba(27, 67, 50, 0.14);
+}

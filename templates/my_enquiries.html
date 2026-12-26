@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}My Bookings & Enquiries | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+        <div>
+            <a href="{{ url_for('buyer_dashboard') }}" class="text-decoration-none small fw-medium text-forest d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+            <h1 class="h4 fw-bold text-forest mb-1">My Bookings &amp; Enquiries</h1>
+            <p class="small text-muted-kc mb-0">
+                Track farmer approval status, regional batch release updates, and unlocked farmer contact details.
+            </p>
+        </div>
+        <a href="{{ url_for('available_listings') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2 text-nowrap">
+            Browse More Crops
+        </a>
+    </div>
+
+    <div class="kc-card bg-white overflow-hidden">
+        <div class="p-3 px-md-4 border-bottom d-flex justify-content-between align-items-center">
+            <span class="small fw-semibold text-forest">{{ enquiries | length }} Total Booking{{ 's' if enquiries | length != 1 else '' }}</span>
+        </div>
+
+        {% if enquiries %}
+            <div class="table-responsive">
+                <table class="table table-kc mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Crop &amp; Region</th>
+                            <th>Farmer</th>
+                            <th>Quantity</th>
+                            <th>Your Offer</th>
+                            <th>Batch Status</th>
+                            <th>Approval</th>
+                            <th class="pe-4 text-end">Farmer Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enq in enquiries %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-semibold text-forest">{{ enq.crop_name }}</div>
+                                    <div class="small text-muted-kc">{{ enq.listing_location }}</div>
+                                </td>
+                                <td class="fw-medium">{{ enq.farmer_name }}</td>
+                                <td>{{ enq.offered_quantity }} {{ enq.unit }}</td>
+                                <td class="fw-semibold text-forest">₹{{ "%.2f"|format(enq.offered_price) }} / {{ enq.unit }}</td>
+                                <td>
+                                    {% if enq.target_pool_qty %}
+                                        {% if enq.pool_status == 'Ready to Dispatch' %}
+                                            <span class="badge bg-success text-white">
+                                                <i class="bi bi-truck me-1"></i>Ready to Dispatch
+                                            </span>
+                                        {% elif enq.pool_status == 'Dispatched' %}
+                                            <span class="badge bg-secondary text-white">Dispatched</span>
+                                        {% else %}
+                                            <span class="badge bg-butter text-forest border">Pooling Orders</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="small text-muted-kc">Direct Sale</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if enq.status == 'Accepted' %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">Accepted</span>
+                                    {% elif enq.status == 'Rejected' %}
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Rejected</span>
+                                    {% else %}
+                                        <span class="badge bg-warning-subtle text-dark border border-warning-subtle">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="pe-4 text-end">
+                                    {% if enq.status == 'Accepted' %}
+                                        <div class="d-inline-flex flex-column align-items-end gap-1 small">
+                                            {% if enq.farmer_phone %}
+                                                <a href="tel:{{ enq.farmer_phone }}" class="btn btn-sm btn-outline-primary rounded-2 py-0 px-2">
+                                                    <i class="bi bi-telephone me-1"></i>{{ enq.farmer_phone }}
+                                                </a>
+                                            {% endif %}
+                                            {% if enq.farmer_email %}
+                                                <a href="mailto:{{ enq.farmer_email }}" class="text-muted-kc text-decoration-none">
+                                                    <i class="bi bi-envelope me-1"></i>{{ enq.farmer_email }}
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    {% else %}
+                                        <span class="small text-muted-kc">Unlocks on acceptance</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center">
+                <p class="small text-muted-kc mb-3">You haven't booked or enquired about any crops yet.</p>
+                <a href="{{ url_for('available_listings') }}" class="btn btn-primary btn-sm rounded-2 px-3">Browse Available Crops</a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,495 +1,279 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Home Page</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background-color: #f2f2f2;
-        }
-       body {
-    background-image: url("{{ url_for('static', filename='images/background.png') }}");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-        /* Navigation Bar */
-        header {
-            background-color: #222;
-            color: white;
-            padding: 15px;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav h2 {
-            margin: 0;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
-
-        nav a:hover {
-            color: yellow;
-        }
-
-        /* Main Section */
-       
-.home {
-   
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    min-height: 400px;
-    padding: 150px 20px;
-    text-align: center;
-    color: white;
-}
-
-.home h1 {
-    color: white;
-    font-size: 40px;
-}
-
-.home p {
-    color: white;
-    font-size: 20px;
-}
-        .home button {
-            background-color:green;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .home button:hover {
-            background-color: green;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-
-/* About Section */
-.about {
-    display: flex;
-    align-items: center;
-    padding: 50px;
-    gap: 30px;
-   background-color:white;
-}
-
-.about img {
-    width: 40%;
-    border-radius: 10px;
-}
-
-.about-text {
-    width: 60%;
-}
-
-.about-text h2 {
-    font-size: 30px;
-}
-
-/* Services Section */
-.services {
-    text-align: center;
-    padding: 50px;
-}
-
-.service-container {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
-.card {
-    background-color: white;
-    padding: 25px;
-    width: 250px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px gray;
-}
-
-.card h3 {
-    color: darkblue;
-}
-.services {
-    display: block;
-    text-align: center;
-    padding: 60px 30px;
-    color: white;
-    background: rgba(0, 0, 0, 0.35);
-}
-
-.services h2 {
-    font-size: 36px;
-    margin-bottom: 20px;
-    color: white;
-}
-
-.service-intro {
-    max-width: 800px;
-    margin: 0 auto 35px;
-    line-height: 1.8;
-    font-size: 17px;
-}
-
-.service-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.service-card {
-    background: rgba(255, 255, 255, 0.15);
-    padding: 25px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.service-card h3 {
-    color: white;
-    font-size: 21px;
-}
-
-.service-card p {
-    color: white;
-    line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-    .service-container {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    .about {
-        flex-direction: column;
-        padding: 20px;
-    }
-
-    .about img,
-    .about-text {
-        width: 100%;
-    }
-
-    .service-container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-}   
-
-/* Contact Section */
-.contact {
-    background-color: #e8f0fe;
-    padding: 50px 20px;
-    text-align: center;
-}
-
-.contact form {
-    background-color: rgba(0, 0, 0, 0.35);
-    max-width: 450px;
-    margin: auto;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px gray;
-}
-
-.contact input,
-.contact textarea {
-    width: 90%;
-    padding: 12px;
-    margin: 10px;
-    border: 1px solid gray;
-    border-radius: 5px;
-}
-
-.contact button {
-    background-color: #222;
-    color: white;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.contact button:hover {
-    background-color: green;
-}
-.about {
-    display: block;
-    text-align: center;
-    padding: 60px 30px;
-    color: white;
-    background: rgba(0, 0, 0, 0.35);
-}
-
-.about h2 {
-    text-align: center;
-    font-size: 36px;
-    margin-bottom: 30px;
-}
-
-.about h3 {
-    text-align: center;
-    font-size: 24px;
-    margin-top: 30px;
-}
-
-.about p {
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 850px;
-    margin: 15px auto;
-}
-.contact {
-    display: block;
-    text-align: center;
-    padding: 60px 30px;
-    color: white;
-    background: rgba(0, 0, 0, 0.35);
-}
-
-.contact h2 {
-    text-align: center;
-    font-size: 36px;
-    margin-bottom: 30px;
-    color: white;
-}
-
-.contact p {
-    color: white;
-    font-size: 17px;
-    line-height: 1.8;
-}
-    </style>
-</head>
-
-<body>
-
-    <!-- Navigation Bar -->
-    <header>
-        <nav>
-            <h2>MyWebsite</h2>
-
-           <header>
-    <nav>
-        <h2>MyWebsite</h2>
-
-        <div>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="service.html">Services</a>
-            <a href="#contact">Contact</a>
-            <a href="login.html">Login</a>
-            <a href="register.html">Register</a>
-        </div>
-    </nav>
-         </header>
-        </nav>
-    </header>
-
-    <!-- Home Section -->
-   <section class="home">
-    <div class="home-content">
-
-        <h1>Welcome to FarmBridge</h1>
-
-        <p>
-            Connecting Farmers Directly to Buyers.
-            Fresh produce, fair prices and better opportunities.
-        </p>
-
-        <a href="choose-role.html">
-            <button>Get Started</button>
-        </a>
-
-    </div>
-</section>
-    
-<!-- About Section -->
-
-
-<section class="about" id="about">
-
-    <h2>About FarmBridge</h2>
-
-    <p>
-        FarmBridge is an Intelligent Farm-to-Market Network
-        designed to connect farmers directly with buyers.
-        Our platform aims to make agricultural trading
-        easier, faster and more transparent.
-    </p>
-
-    <p>
-        We help farmers showcase their crops, reach more
-        customers and get fair prices for their produce.
-        Buyers can explore fresh agricultural products,
-        compare prices and connect directly with farmers.
-    </p>
-
-    <p>
-        With smart price recommendations, bulk order
-        matching, demand forecasting and logistics support,
-        FarmBridge aims to reduce middlemen and improve
-        the agricultural supply chain.
-    </p>
-
-    <h3>Our Mission</h3>
-
-    <p>
-        To empower farmers with better market opportunities
-        and provide buyers with easy access to fresh,
-        quality agricultural products.
-    </p>
-
-    <h3>Our Vision</h3>
-
-    <p>
-        To build a smarter, fairer and more connected
-        agricultural marketplace for everyone.
-    </p>
-
-</section>
-
-
-<!-- Services Section -->
-
-<section class="services" id="services">
-
-    <h2>Our Services</h2>
-
-    <p class="service-intro">
-        FarmBridge provides smart solutions to connect
-        farmers and buyers, making agricultural trading
-        easier, faster and more transparent.
-    </p>
-
-    <div class="service-container">
-
-        <div class="service-card">
-            <h3>Direct Farmer-to-Buyer Connection</h3>
-            <p>
-                Connect farmers directly with retailers,
-                wholesalers, restaurants and consumers
-                without unnecessary middlemen.
-            </p>
+{% extends "base.html" %}
+{% block title %}KisaanConnect — Direct Agricultural Trade in Gujarat{% endblock %}
+
+{% block content %}
+{% set current_role = session.get("role") %}
+{% set current_name = session.get("name") %}
+
+{% if session.get("user_id") %}
+    <!-- ================= LOGGED-IN HOME + WORKSPACE ================= -->
+    <div class="container py-4">
+        <div class="kc-card p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <div class="small text-muted-kc mb-1">
+                        <i class="bi bi-geo-alt me-1 text-forest"></i>Gujarat Trade Network &middot; {{ current_role | capitalize }} Account
+                    </div>
+                    <h1 class="h4 fw-bold text-forest mb-1">Welcome back, {{ current_name or 'Partner' }}</h1>
+                    <p class="small text-muted-kc mb-0">
+                        {% if current_role == "farmer" %}
+                            Manage your crop listings, respond to buyer offers, and check today's Gujarat APMC mandi rates.
+                        {% else %}
+                            Browse direct farmer listings across Gujarat, compare against mandi rates, and track your enquiries.
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if current_role == "farmer" %}
+                        <a href="{{ url_for('add_listing') }}" class="btn btn-wheat px-3 rounded-2 text-nowrap">
+                            <i class="bi bi-plus-lg me-1"></i>Add Crop Listing
+                        </a>
+                        <a href="{{ url_for('farmer_dashboard') }}" class="btn btn-outline-primary px-3 rounded-2 text-nowrap">
+                            Open Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('available_listings') }}" class="btn btn-wheat px-3 rounded-2 text-nowrap">
+                            <i class="bi bi-search me-1"></i>Browse Crops
+                        </a>
+                        <a href="{{ url_for('buyer_dashboard') }}" class="btn btn-outline-primary px-3 rounded-2 text-nowrap">
+                            Open Dashboard
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
         </div>
 
-        <div class="service-card">
-            <h3>Smart Price Recommendations</h3>
-            <p>
-                Help farmers understand market trends
-                and make better pricing decisions for
-                their agricultural products.
-            </p>
-        </div>
+        {% if current_role == "buyer" %}
+            <!-- Live Crop Search Bar for Buyers -->
+            <div class="kc-card p-4 mb-4">
+                <h2 class="h6 fw-bold text-forest mb-3">Quick Search Crops in Gujarat</h2>
+                <form action="{{ url_for('available_listings') }}" method="get" class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                        <label for="homeCrop" class="form-label small text-muted-kc mb-1">Crop</label>
+                        <input type="text" id="homeCrop" name="crop" list="gujaratCrops" class="form-control" placeholder="e.g. Wheat, Cotton, Groundnut">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="homeLocation" class="form-label small text-muted-kc mb-1">District / City</label>
+                        <input type="text" id="homeLocation" name="location" list="gujaratDistricts" class="form-control" placeholder="e.g. Rajkot, Surat, Ahmedabad">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="homeSort" class="form-label small text-muted-kc mb-1">Sort Price</label>
+                        <select id="homeSort" name="sort" class="form-select">
+                            <option value="low">Low to High</option>
+                            <option value="high">High to Low</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary rounded-2">Search</button>
+                    </div>
+                </form>
+            </div>
+        {% endif %}
 
-        <div class="service-card">
-            <h3>Bulk Order Matching</h3>
-            <p>
-                Connect farmers with buyers interested
-                in purchasing agricultural products
-                in larger quantities.
-            </p>
-        </div>
+        <!-- Quick Links Row -->
+        <div class="row g-3">
+            {% if current_role == "farmer" %}
+                <div class="col-md-6 col-lg-3">
+                    <a href="{{ url_for('my_listings') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <i class="bi bi-card-list fs-5 text-forest"></i>
+                            <i class="bi bi-arrow-right small text-muted-kc"></i>
+                        </div>
+                        <div class="fw-semibold text-forest">My Listings</div>
+                        <div class="small text-muted-kc">Edit or cancel active crops</div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="{{ url_for('received_enquiries') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <i class="bi bi-envelope-open fs-5 text-forest"></i>
+                            <i class="bi bi-arrow-right small text-muted-kc"></i>
+                        </div>
+                        <div class="fw-semibold text-forest">Received Enquiries</div>
+                        <div class="small text-muted-kc">Accept or reject buyer offers</div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="{{ url_for('buyer_requirements') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <i class="bi bi-clipboard-check fs-5 text-forest"></i>
+                            <i class="bi bi-arrow-right small text-muted-kc"></i>
+                        </div>
+                        <div class="fw-semibold text-forest">Buyer Demands</div>
+                        <div class="small text-muted-kc">View open bulk requirements</div>
+                    </a>
+                </div>
+            {% else %}
+                <div class="col-md-6 col-lg-3">
+                    <a href="{{ url_for('available_listings') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <i class="bi bi-shop fs-5 text-forest"></i>
+                            <i class="bi bi-arrow-right small text-muted-kc"></i>
+                        </div>
+                        <div class="fw-semibold text-forest">Browse Crops</div>
+                        <div class="small text-muted-kc">Filter listings by district &amp; price</div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="{{ url_for('my_enquiries') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <i class="bi bi-chat-left-text fs-5 text-forest"></i>
+                            <i class="bi bi-arrow-right small text-muted-kc"></i>
+                        </div>
+                        <div class="fw-semibold text-forest">My Enquiries</div>
+                        <div class="small text-muted-kc">Track offer approval status</div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="{{ url_for('post_requirement') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <i class="bi bi-clipboard2-plus fs-5 text-forest"></i>
+                            <i class="bi bi-arrow-right small text-muted-kc"></i>
+                        </div>
+                        <div class="fw-semibold text-forest">Post Requirement</div>
+                        <div class="small text-muted-kc">Publish bulk purchase needs</div>
+                    </a>
+                </div>
+            {% endif %}
 
-        <div class="service-card">
-            <h3>Demand Forecasting</h3>
-            <p>
-                Use demand trends to help farmers plan
-                their crops and make informed decisions
-                about future production.
-            </p>
+            <div class="col-md-6 col-lg-3">
+                <a href="{{ url_for('price_comparison') }}" class="kc-card kc-card-link d-block p-3 text-decoration-none h-100 bg-butter">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <i class="bi bi-bar-chart-line fs-5 text-forest"></i>
+                        <i class="bi bi-arrow-right small text-muted-kc"></i>
+                    </div>
+                    <div class="fw-semibold text-forest">Mandi vs. MSP</div>
+                    <div class="small text-muted-kc">Compare live Gujarat APMC rates</div>
+                </a>
+            </div>
         </div>
-
-        <div class="service-card">
-            <h3>Smart Logistics Support</h3>
-            <p>
-                Help coordinate the transportation
-                and delivery of fresh agricultural
-                products from farms to buyers.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <h3>Crop Listing and Marketplace</h3>
-            <p>
-                Allow farmers to display available crops,
-                quantities, quality and expected prices
-                while buyers explore available produce.
-            </p>
-        </div>
-
     </div>
 
-</section>
+{% else %}
+    <!-- ================= PUBLIC LANDING PAGE ================= -->
+    <section class="bg-forest text-white py-5">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="small text-wheat fw-semibold text-uppercase mb-2" style="letter-spacing: 0.06em;">
+                        Gujarat Direct Agri-Trade Platform
+                    </div>
+                    <h1 class="display-5 fw-bold mb-3">
+                        Buy and sell crops directly across Gujarat, backed by real mandi rates.
+                    </h1>
+                    <p class="text-white-50 fs-6 mb-4 col-lg-10">
+                        KisaanConnect connects Gujarat farmers with wholesale buyers without commission agents. Check daily APMC mandi prices, compare against government MSP, and negotiate directly.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('register') }}" class="btn btn-wheat btn-lg px-4 rounded-2">
+                            Create Free Account
+                        </a>
+                        <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-light btn-lg px-4 rounded-2">
+                            Check Mandi Prices
+                        </a>
+                    </div>
+                </div>
 
+                <!-- Right Practical Trade Summary Box -->
+                <div class="col-lg-5">
+                    <div class="bg-white text-dark rounded-3 p-4 border">
+                        <div class="small fw-semibold text-forest text-uppercase mb-3">Platform Capabilities</div>
+                        <div class="d-flex flex-column gap-3">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-shop-window text-forest fs-5"></i>
+                                <div>
+                                    <div class="fw-semibold small">Live Gujarat APMC Mandi Rates</div>
+                                    <div class="small text-muted-kc">Min, max, and modal prices across Rajkot, Gondal, Mehsana, Anand, Surat, and more.</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-shield-check text-forest fs-5"></i>
+                                <div>
+                                    <div class="fw-semibold small">MSP Benchmark Comparison</div>
+                                    <div class="small text-muted-kc">Instantly see whether mandi prices are above or below Government MSP.</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-arrow-left-right text-forest fs-5"></i>
+                                <div>
+                                    <div class="fw-semibold small">Direct Offers &amp; Bulk Requirements</div>
+                                    <div class="small text-muted-kc">Farmers list harvest grades; buyers send offers or post bulk crop requirements.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- Contact Section -->
-<section class="contact" id="contact">
+    <!-- Practical 2-Role Breakdown -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="kc-card p-4 h-100">
+                        <span class="badge bg-sage text-forest mb-2">For Farmers</span>
+                        <h2 class="h5 fw-bold text-forest mb-2">Sell your harvest at fair market value</h2>
+                        <ul class="list-unstyled small text-muted-kc d-flex flex-column gap-2 mb-4">
+                            <li><i class="bi bi-check2 text-forest me-2"></i>List crop variety, quantity, quality grade (A/B/C), and expected price.</li>
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Compare your asking price against Gujarat mandi and MSP benchmarks.</li>
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Review incoming buyer enquiries and accept or reject directly.</li>
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Browse open bulk crop demands posted by verified buyers.</li>
+                        </ul>
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm px-3 rounded-2">Register as Farmer</a>
+                    </div>
+                </div>
 
-    <h2>Contact Us</h2>
+                <div class="col-md-6">
+                    <div class="kc-card p-4 h-100">
+                        <span class="badge bg-butter text-forest mb-2">For Buyers</span>
+                        <h2 class="h5 fw-bold text-forest mb-2">Source fresh produce directly from farms</h2>
+                        <ul class="list-unstyled small text-muted-kc d-flex flex-column gap-2 mb-4">
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Search available crops by commodity, Gujarat district, and price.</li>
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Send quantity and price offers directly to farmers.</li>
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Post bulk requirements with your target price and required date.</li>
+                            <li><i class="bi bi-check2 text-forest me-2"></i>Track all pending, accepted, and rejected enquiries in one place.</li>
+                        </ul>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">Register as Buyer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <p>Feel free to contact us anytime!</p>
+    <!-- Open Market Tools Strip -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="kc-card p-4 bg-white">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <h2 class="h5 fw-bold text-forest mb-1">Explore Gujarat Market Prices Without Logging In</h2>
+                        <p class="small text-muted-kc mb-0">Check AGMARKNET mandi prices, official MSP rates, and side-by-side price comparisons right now.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">Mandi Prices</a>
+                        <a href="{{ url_for('msp_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">MSP Rates</a>
+                        <a href="{{ url_for('price_comparison') }}" class="btn btn-primary btn-sm px-3 rounded-2">Price Comparison</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}
 
-    <form>
-
-        <input type="text"
-               placeholder="Enter Your Name"
-               required>
-
-        <input type="email"
-               placeholder="Enter Your Email"
-               required>
-
-        <input type="tel"
-               placeholder="Enter Your Phone Number">
-
-        <textarea rows="5"
-                  placeholder="Enter Your Message"
-                  required></textarea>
-
-        <button type="submit">Send Message</button>
-
-    </form>
-
-</section>
-
-    <!-- Footer -->
-    <footer>
-        <p>Copyright © 2026 MyWebsite. All Rights Reserved.</p>
-    </footer>
-
-</body>
-</html>
+<!-- Shared Gujarat Autocomplete Lists -->
+<datalist id="gujaratCrops">
+    <option value="Wheat"><option value="Cotton"><option value="Groundnut"><option value="Tomato">
+    <option value="Potato"><option value="Onion"><option value="Castor Seed"><option value="Bajra">
+    <option value="Rice"><option value="Maize"><option value="Chickpea"><option value="Garlic">
+    <option value="Cummin Seed(Jeera)"><option value="Green Chilli"><option value="Brinjal">
+</datalist>
+<datalist id="gujaratDistricts">
+    <option value="Ahmedabad"><option value="Rajkot"><option value="Surat"><option value="Vadodara">
+    <option value="Anand"><option value="Mehsana"><option value="Bhavnagar"><option value="Jamnagar">
+    <option value="Junagadh"><option value="Gandhinagar"><option value="Kheda"><option value="Amreli">
+    <option value="Surendranagar"><option value="Botad"><option value="Morbi"><option value="Navsari">
+    <option value="Sabarkantha"><option value="Banaskantha"><option value="Valsad"><option value="Tapi">
+</datalist>
+{% endblock %}

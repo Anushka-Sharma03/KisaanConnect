@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block title %}Browse Crops | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+        <div>
+            <a href="{{ url_for('buyer_dashboard') }}" class="text-decoration-none small fw-medium text-forest d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+            <h1 class="h4 fw-bold text-forest mb-1">Available Crops from Gujarat Farmers</h1>
+            <p class="small text-muted-kc mb-0">
+                Compare each farmer's asking price directly against Gujarat APMC mandi averages before booking.
+            </p>
+        </div>
+        <a href="{{ url_for('post_requirement') }}" class="btn btn-wheat btn-sm px-3 rounded-2 text-nowrap">
+            <i class="bi bi-clipboard2-plus me-1"></i>Post Custom Requirement
+        </a>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="kc-card p-3 p-md-4 bg-white mb-4">
+        <form method="GET" action="{{ url_for('available_listings') }}" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="searchCrop" class="form-label small text-muted-kc mb-1">Crop Name</label>
+                <input type="text" id="searchCrop" name="crop" list="browseCrops" class="form-control" value="{{ search_crop }}" placeholder="e.g. Wheat, Tomato, Chickpea">
+                <datalist id="browseCrops">
+                    <option value="Wheat"><option value="Cotton"><option value="Groundnut"><option value="Tomato">
+                    <option value="Potato"><option value="Onion"><option value="Castor Seed"><option value="Bajra">
+                    <option value="Rice"><option value="Maize"><option value="Chickpea"><option value="Garlic">
+                </datalist>
+            </div>
+
+            <div class="col-md-4">
+                <label for="searchLocation" class="form-label small text-muted-kc mb-1">District / Town</label>
+                <input type="text" id="searchLocation" name="location" list="browseDistricts" class="form-control" value="{{ search_location }}" placeholder="e.g. Rajkot, Valsad, Tapi">
+                <datalist id="browseDistricts">
+                    <option value="Ahmedabad"><option value="Rajkot"><option value="Surat"><option value="Vadodara">
+                    <option value="Anand"><option value="Mehsana"><option value="Bhavnagar"><option value="Jamnagar">
+                    <option value="Junagadh"><option value="Gandhinagar"><option value="Valsad"><option value="Tapi">
+                </datalist>
+            </div>
+
+            <div class="col-md-2">
+                <label for="sortOrder" class="form-label small text-muted-kc mb-1">Sort Price</label>
+                <select id="sortOrder" name="sort" class="form-select">
+                    <option value="low" {% if sort_order == 'low' %}selected{% endif %}>Low to High</option>
+                    <option value="high" {% if sort_order == 'high' %}selected{% endif %}>High to Low</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1 rounded-2">Search</button>
+                {% if search_crop or search_location %}
+                    <a href="{{ url_for('available_listings') }}" class="btn btn-outline-secondary rounded-2" title="Reset filters">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Listings Grid -->
+    {% if listings %}
+        <div class="row g-3">
+            {% for item in listings %}
+                <div class="col-lg-6">
+                    <div class="kc-card p-4 bg-white h-100 d-flex flex-column">
+                        <!-- Top Row -->
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <h2 class="h5 fw-bold text-forest mb-0">
+                                    {{ item.crop_name }}
+                                    {% if item.variety %}
+                                        <span class="fw-normal text-muted-kc small">({{ item.variety }})</span>
+                                    {% endif %}
+                                </h2>
+                                <div class="small text-muted-kc mt-1">
+                                    <i class="bi bi-person me-1"></i>{{ item.farmer_name }} &middot;
+                                    <i class="bi bi-geo-alt ms-1 me-1"></i>{{ item.location }}
+                                    {% if item.quality_grade %}
+                                        &middot; Grade {{ item.quality_grade }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <span class="badge bg-sage text-forest rounded-pill">
+                                {{ item.quantity }} {{ item.unit }} left
+                            </span>
+                        </div>
+
+                        <!-- Farmer Price vs. Live Gujarat Mandi Price (Unit-Converted) -->
+                        <div class="p-3 rounded-3 bg-light border my-2">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <div class="small text-muted-kc">Farmer Asking Price</div>
+                                    <div class="h5 fw-bold text-forest mb-0">
+                                        ₹{{ "%.2f"|format(item.expected_price) }}
+                                        <span class="small fw-normal text-muted-kc">/ {{ item.unit }}</span>
+                                    </div>
+                                </div>
+
+                                {% if item.mandi_avg_price is not none %}
+                                    {% set raw_mandi = item.mandi_avg_price | float %}
+                                    {% if item.unit == 'Kg' %}
+                                        {% set mandi_unit_price = raw_mandi / 100.0 %}
+                                    {% elif item.unit == 'Ton' %}
+                                        {% set mandi_unit_price = raw_mandi * 10.0 %}
+                                    {% else %}
+                                        {% set mandi_unit_price = raw_mandi %}
+                                    {% endif %}
+                                    {% set diff = (item.expected_price | float) - mandi_unit_price %}
+
+                                    <div class="text-sm-end">
+                                        <div class="small text-muted-kc">Gujarat Mandi Avg</div>
+                                        <div class="small fw-semibold text-dark">
+                                            ₹{{ "%.2f"|format(mandi_unit_price) }} / {{ item.unit }}
+                                        </div>
+                                        <div class="mt-1">
+                                            {% if diff < -0.01 %}
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                                    ₹{{ "%.2f"|format(diff | abs) }} below mandi
+                                                </span>
+                                            {% elif diff > 0.01 %}
+                                                <span class="badge bg-warning-subtle text-dark border border-warning-subtle">
+                                                    ₹{{ "%.2f"|format(diff) }} above mandi
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-secondary-subtle text-secondary border">
+                                                    Matches mandi avg
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <div class="text-sm-end">
+                                        <span class="badge bg-white text-muted border">No mandi rate available</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if item.description %}
+                            <p class="small text-muted-kc mb-2">{{ item.description }}</p>
+                        {% endif %}
+
+                        {% if item.harvest_date %}
+                            <div class="small text-muted-kc mb-2">
+                                <i class="bi bi-calendar-event me-1"></i>Harvested: {{ item.harvest_date }}
+                            </div>
+                        {% endif %}
+
+                        <!-- Regional Bulk Pool / Truckload Progress -->
+                        {% if item.target_pool_qty %}
+    {% set booked = item.booked_qty | float %}
+    {% set target = item.target_pool_qty | float %}
+    {% set still_needed = (target - booked) if (target - booked) > 0 else 0 %}
+    {% set raw_pct = ((booked / target) * 100) if target > 0 else 0 %}
+    {% set pct = 100 if raw_pct > 100 else (raw_pct | round(0) | int) %}
+
+    <div class="p-3 rounded-3 bg-butter border my-2">
+        <div class="d-flex justify-content-between align-items-center small mb-1">
+            <span class="fw-semibold text-forest">
+                <i class="bi bi-truck me-1"></i>Group Truckload ({{ item.location }})
+            </span>
+            {% if item.pool_status == 'Ready to Dispatch' %}
+                <span class="badge bg-success text-white">Ready to Dispatch</span>
+            {% elif booked >= target %}
+                <span class="badge bg-primary text-white">Target Reached</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Open for Booking</span>
+            {% endif %}
+        </div>
+        <div class="progress my-1" style="height: 7px;">
+            <div class="progress-bar bg-forest" role="progressbar" style="width: {{ pct }}%;" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between gap-2 small text-muted-kc mt-1">
+            <span>Booked: <strong>{{ "%.2f"|format(booked) }} / {{ "%.2f"|format(target) }} {{ item.unit }}</strong></span>
+            <span>Still needed: <strong>{{ "%.2f"|format(still_needed) }} {{ item.unit }}</strong></span>
+            <span>{{ item.booked_buyers_count }} buyer{{ 's' if item.booked_buyers_count != 1 else '' }}</span>
+        </div>
+        <div class="small text-muted-kc mt-1" style="font-size: 0.78rem;">
+            Dispatch unlocks once the target is met. If unfilled, buyers can cancel or coordinate direct farm pickup.
+        </div>
+    </div>
+{% endif %}
+
+                        <!-- Action Footer -->
+                        <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+                            <span class="small text-muted-kc">Direct farmer trade &middot; 0% commission</span>
+                            <a href="{{ url_for('send_enquiry', listing_id=item.listing_id) }}" class="btn btn-primary btn-sm px-3 rounded-2">
+                                {% if item.target_pool_qty %}
+                                    <i class="bi bi-box-seam me-1"></i>Book Share / Enquire
+                                {% else %}
+                                    <i class="bi bi-send me-1"></i>Send Enquiry
+                                {% endif %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="kc-card p-5 bg-white text-center">
+            <i class="bi bi-search fs-2 text-muted-kc d-block mb-2"></i>
+            <h2 class="h6 fw-bold text-forest mb-1">No matching crops found</h2>
+            <p class="small text-muted-kc mb-3">Try clearing your filters or post a bulk requirement so farmers can contact you.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{{ url_for('available_listings') }}" class="btn btn-outline-primary btn-sm rounded-2">Show All Crops</a>
+                <a href="{{ url_for('post_requirement') }}" class="btn btn-primary btn-sm rounded-2">Post Requirement</a>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
