@@ -1,124 +1,104 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Farmer Dashboard | KisaanConnect</title>
+{% extends "base.html" %}
+{% block title %}Farmer Dashboard | KisaanConnect{% endblock %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f0f5ef;
-        }
+{% block content %}
+<div class="container py-4">
 
-        header {
-            background: #245b35;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-
-        nav {
-            background: #183d25;
-            text-align: center;
-            padding: 15px;
-        }
-
-        nav a {
-            color: white;
-            margin: 12px;
-            text-decoration: none;
-        }
-
-        .container {
-            padding: 30px;
-            text-align: center;
-        }
-
-        .cards {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            width: 240px;
-            padding: 24px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #ccc;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #245b35;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-    </style>
-</head>
-
-<body>
-    <header>
-        <h1>KisaanConnect</h1>
-        <h2>Farmer Dashboard</h2>
-        <p>Welcome to your farming workspace!</p>
-    </header>
-
-    <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('farmer_dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
-    </nav>
-
-    <main class="container">
-        <h2>Farmer Services</h2>
-
-        <div class="cards">
-            <div class="card">
-                <h3>My Crop Listings</h3>
-                <p>View and manage your crops.</p>
-                <a class="btn" href="{{ url_for('my_listings') }}">View Crops</a>
+    <!-- Top Workspace Header -->
+    <div class="kc-card p-4 mb-4 bg-white">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="small text-muted-kc mb-1">
+                    <span class="badge bg-sage text-forest me-2">Farmer Workspace</span>
+                    Gujarat Direct Agri-Trade
+                </div>
+                <h1 class="h4 fw-bold text-forest mb-1">
+                    Welcome, {{ session.get("name", "Farmer") }}
+                </h1>
+                <p class="small text-muted-kc mb-0">
+                    Manage active harvest listings, track regional truckload batches, and review direct buyer offers.
+                </p>
             </div>
-
-            <div class="card">
-                <h3>Add New Crop</h3>
-                <p>Publish produce for buyers.</p>
-                <a class="btn" href="{{ url_for('add_listing') }}">Add Crop</a>
-            </div>
-
-            <div class="card">
-                <h3>Received Enquiries</h3>
-                <p>Review buyer enquiries.</p>
-                <a class="btn" href="{{ url_for('received_enquiries') }}">
-                    View Enquiries
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('add_listing') }}" class="btn btn-wheat px-3 rounded-2 text-nowrap">
+                    <i class="bi bi-plus-lg me-1"></i>Add New Listing
                 </a>
-            </div>
-
-            <div class="card">
-                <h3>Market Prices</h3>
-                <p>Explore mandi prices.</p>
-                <a class="btn" href="{{ url_for('mandi_prices') }}">Check Prices</a>
-            </div>
-
-            <div class="card">
-                <h3>MSP Comparison</h3>
-                <p>Compare mandi prices with MSP.</p>
-                <a class="btn" href="{{ url_for('price_comparison') }}">Compare</a>
-            </div>
-            <div class="card">
-                <h3>Buyer Requirements</h3>
-                <p>Find buyers looking for your crops.</p>
-
-                <a class="btn" href="{{ url_for('buyer_requirements') }}">
-                    Browse Requirements
+                <a href="{{ url_for('received_enquiries') }}" class="btn btn-outline-primary px-3 rounded-2 text-nowrap">
+                    Review Enquiries
                 </a>
             </div>
         </div>
-    </main>
-</body>
-</html>
+    </div>
+
+    <!-- Live Database KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('my_listings') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Active Listings</span>
+                    <i class="bi bi-card-list text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.active_listings }}</div>
+                <div class="small text-muted-kc">Manage &amp; edit crops <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('received_enquiries') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Pending Enquiries</span>
+                    <i class="bi bi-envelope-open text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.pending_enquiries }}</div>
+                <div class="small text-muted-kc">Respond to offers <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('buyer_requirements') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Open Buyer Demands</span>
+                    <i class="bi bi-clipboard-data text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.open_requirements }}</div>
+                <div class="small text-muted-kc">Send your offer <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <a href="{{ url_for('my_listings') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-butter">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-medium text-muted-kc">Batches Released</span>
+                    <i class="bi bi-truck text-forest"></i>
+                </div>
+                <div class="display-6 fw-bold text-forest mb-1">{{ stats.ready_batches }}</div>
+                <div class="small text-muted-kc">Regional bulk pools <i class="bi bi-arrow-right ms-1"></i></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Market Intelligence Strip -->
+    <div class="kc-card p-4 bg-white">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h2 class="h6 fw-bold text-forest mb-1">Gujarat Market Intelligence</h2>
+                <p class="small text-muted-kc mb-0">
+                    Check live APMC mandi prices and Government MSP benchmarks before pricing your produce.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">
+                    <i class="bi bi-shop-window me-1"></i>Mandi Prices
+                </a>
+                <a href="{{ url_for('msp_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">
+                    <i class="bi bi-shield-check me-1"></i>MSP Rates
+                </a>
+                <a href="{{ url_for('price_comparison') }}" class="btn btn-primary btn-sm px-3 rounded-2">
+                    <i class="bi bi-bar-chart-line me-1"></i>Mandi vs. MSP
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

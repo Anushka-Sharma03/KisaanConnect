@@ -1,88 +1,145 @@
+{% extends "base.html" %}
+{% block title %}My Listings | KisaanConnect{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Listings | KisaanConnect</title>
-</head>
-<body>
+{% block content %}
+<div class="container py-4">
 
-    <h1>My Crop Listings</h1>
-
-    <p>Welcome, {{ session.get("name") }}!</p>
-
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('add_listing') }}">Add New Listing</a>
-    <a href="{{ url_for('logout') }}">Logout</a>
-
-    <hr>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+        <div>
+            <a href="{{ url_for('farmer_dashboard') }}" class="text-decoration-none small fw-medium text-forest d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+            <h1 class="h4 fw-bold text-forest mb-0">My Crop Listings &amp; Regional Batches</h1>
+        </div>
+        <a href="{{ url_for('add_listing') }}" class="btn btn-wheat rounded-2 px-3 text-nowrap">
+            <i class="bi bi-plus-lg me-1"></i>Add New Listing
+        </a>
+    </div>
 
     {% if listings %}
+        <div class="row g-3">
+            {% for item in listings %}
+                <div class="col-lg-6">
+                    <div class="kc-card p-4 bg-white h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <h2 class="h5 fw-bold text-forest mb-0">
+                                    {{ item.crop_name }}
+                                    {% if item.variety %}
+                                        <span class="fw-normal text-muted-kc small">({{ item.variety }})</span>
+                                    {% endif %}
+                                </h2>
+                                <div class="small text-muted-kc mt-1">
+                                    <i class="bi bi-geo-alt me-1"></i>{{ item.location }}
+                                    {% if item.quality_grade %}
+                                        &middot; Grade {{ item.quality_grade }}
+                                    {% endif %}
+                                    {% if item.harvest_date %}
+                                        &middot; Harvest: {{ item.harvest_date }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div>
+                                {% if item.status == 'Available' %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Available</span>
+                                {% elif item.status == 'Sold' %}
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Sold</span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary border">Cancelled</span>
+                                {% endif %}
+                            </div>
+                        </div>
 
-        <table border="1" cellpadding="10">
-            <thead>
-                <tr>
-                    <th>Listing ID</th>
-                    <th>Crop</th>
-                    <th>Quantity</th>
-                    <th>Unit</th>
-                    <th>Expected Price (₹)</th>
-                    <th>Location</th>
-                    <th>Variety</th>
-                    <th>Harvest Date</th>
-                    <th>Quality Grade</th>
-                    <th>Description</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+                        <div class="row g-2 my-2 py-2 border-top border-bottom small">
+                            <div class="col-6">
+                                <div class="text-muted-kc">Remaining Stock</div>
+                                <div class="fw-semibold text-forest">{{ item.quantity }} {{ item.unit }}</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted-kc">Asking Price</div>
+                                <div class="fw-semibold text-forest">₹{{ "%.2f"|format(item.expected_price) }} / {{ item.unit }}</div>
+                            </div>
+                        </div>
 
-            <tbody>
-        
-{% for listing in listings %}
-<tr>
-    <td>{{ listing.listing_id }}</td>
-    <td>{{ listing.crop_name }}</td>
-    <td>{{ listing.quantity }}</td>
-    <td>{{ listing.unit }}</td>
-    <td>{{ listing.expected_price }}</td>
-    <td>{{ listing.location }}</td>
-    <td>{{ listing.variety or "Not specified" }}</td>
-    <td>{{ listing.harvest_date or "Not specified" }}</td>
-    <td>{{ listing.quality_grade or "Not specified" }}</td>
-    <td>{{ listing.description or "Not specified" }}</td>
-    <td>{{ listing.status }}</td>
+                        {% if item.description %}
+                            <p class="small text-muted-kc mb-3">{{ item.description }}</p>
+                        {% endif %}
 
-    
-<td>
-    {% if listing.status == "Available" %}
+                        <!-- Regional Bulk Pool / Truckload Progress -->
+                        {% if item.target_pool_qty %}
+    {% set booked = item.booked_qty | float %}
+    {% set target = item.target_pool_qty | float %}
+    {% set still_needed = (target - booked) if (target - booked) > 0 else 0 %}
+    {% set raw_pct = ((booked / target) * 100) if target > 0 else 0 %}
+    {% set pct = 100 if raw_pct > 100 else (raw_pct | round(0) | int) %}
 
-        <a href="{{ url_for('edit_listing', listing_id=listing.listing_id) }}">
-            <button type="button">Edit</button>
-        </a>
+    <div class="p-3 rounded-3 bg-butter border mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1 small">
+            <span class="fw-semibold text-forest">
+                <i class="bi bi-truck me-1"></i>Group Truckload ({{ item.location }})
+            </span>
+            {% if item.pool_status == 'Ready to Dispatch' %}
+                <span class="badge bg-success text-white">Ready to Dispatch</span>
+            {% elif booked >= target %}
+                <span class="badge bg-primary text-white">Target Reached</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Collecting Orders</span>
+            {% endif %}
+        </div>
 
-        <form method="POST"
-              action="{{ url_for('cancel_listing', listing_id=listing.listing_id) }}">
+        <div class="progress my-2" style="height: 8px;">
+            <div class="progress-bar bg-forest" role="progressbar" style="width: {{ pct }}%;" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
 
-            <button type="submit">Cancel Listing</button>
+        <div class="d-flex flex-wrap justify-content-between gap-2 small text-muted-kc">
+            <span>Booked: <strong>{{ "%.2f"|format(booked) }} / {{ "%.2f"|format(target) }} {{ item.unit }}</strong> ({{ pct }}%)</span>
+            <span>Still needed: <strong>{{ "%.2f"|format(still_needed) }} {{ item.unit }}</strong></span>
+            <span>{{ item.booked_buyers_count }} buyer{{ 's' if item.booked_buyers_count != 1 else '' }} joined</span>
+        </div>
 
-        </form>
+        {% if item.pool_status == 'Open' %}
+            {% if booked >= target %}
+                <form method="POST" action="{{ url_for('release_batch', listing_id=item.listing_id) }}" class="mt-2">
+                    <button type="submit" class="btn btn-primary btn-sm w-100 rounded-2" onclick="return confirm('Target reached! Confirm release of this crop batch as Ready to Dispatch?');">
+                        <i class="bi bi-box-seam me-1"></i>Confirm &amp; Release Crop Batch
+                    </button>
+                </form>
+            {% else %}
+                <button type="button" class="btn btn-outline-secondary btn-sm w-100 rounded-2 mt-2" disabled>
+                    Waiting for {{ "%.2f"|format(still_needed) }} {{ item.unit }} more to unlock dispatch
+                </button>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endif %}
 
+                        <!-- Actions -->
+                        <div class="mt-auto pt-2 d-flex justify-content-end gap-2">
+                            {% if item.status == 'Available' %}
+                                <a href="{{ url_for('edit_listing', listing_id=item.listing_id) }}" class="btn btn-outline-primary btn-sm rounded-2 px-3">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </a>
+                                <form method="POST" action="{{ url_for('cancel_listing', listing_id=item.listing_id) }}" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-2 px-3" onclick="return confirm('Cancel this crop listing?');">
+                                        Cancel
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="small text-muted-kc">Listing is {{ item.status | lower }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     {% else %}
-        Not Available
-    {% endif %}
-</td>
-
-</tr>
-{% endfor %}
-
-            </tbody>
-        </table>
-
-    {% else %}
-        <p>You have not published any crop listings yet.</p>
+        <div class="kc-card p-5 bg-white text-center">
+            <i class="bi bi-card-list fs-2 text-muted-kc d-block mb-2"></i>
+            <h2 class="h6 fw-bold text-forest mb-1">No crop listings yet</h2>
+            <p class="small text-muted-kc mb-3">Publish your first crop listing so buyers across Gujarat can send direct offers.</p>
+            <a href="{{ url_for('add_listing') }}" class="btn btn-primary btn-sm rounded-2 px-3">Add New Listing</a>
+        </div>
     {% endif %}
 
-</body>
-</html>
+</div>
+{% endblock %}

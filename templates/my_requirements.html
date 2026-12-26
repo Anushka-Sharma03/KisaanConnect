@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}My Requirements & Offers | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+        <div>
+            <a href="{{ url_for('buyer_dashboard') }}" class="text-decoration-none small fw-medium text-forest d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+            <h1 class="h4 fw-bold text-forest mb-0">My Posted Requirements &amp; Farmer Offers</h1>
+        </div>
+        <a href="{{ url_for('post_requirement') }}" class="btn btn-wheat rounded-2 px-3 text-nowrap">
+            <i class="bi bi-clipboard2-plus me-1"></i>Post New Requirement
+        </a>
+    </div>
+
+    <!-- SECTION 1: INCOMING FARMER OFFERS -->
+    <div class="kc-card bg-white mb-4 overflow-hidden">
+        <div class="p-3 p-md-4 border-bottom d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="h6 fw-bold text-forest mb-0">Offers Received from Farmers</h2>
+                <p class="small text-muted-kc mb-0">Accepting an offer unlocks the farmer's phone number and email for direct coordination.</p>
+            </div>
+            <span class="badge bg-sage text-forest rounded-pill">{{ offers | length }} Total</span>
+        </div>
+
+        {% if offers %}
+            <div class="table-responsive">
+                <table class="table table-kc mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Crop</th>
+                            <th>Farmer</th>
+                            <th>Offered Qty</th>
+                            <th>Offered Price</th>
+                            <th>Note</th>
+                            <th>Status</th>
+                            <th class="pe-4 text-end">Action / Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for offer in offers %}
+                            <tr>
+                                <td class="ps-4 fw-semibold text-forest">{{ offer.crop_name }}</td>
+                                <td>{{ offer.farmer_name }}</td>
+                                <td>{{ offer.offered_quantity }} {{ offer.unit }}</td>
+                                <td class="fw-semibold">₹{{ offer.offered_price }} / {{ offer.unit }}</td>
+                                <td class="small text-muted-kc">{{ offer.message or '—' }}</td>
+                                <td>
+                                    {% if offer.status == 'Accepted' %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">Accepted</span>
+                                    {% elif offer.status == 'Rejected' %}
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Rejected</span>
+                                    {% else %}
+                                        <span class="badge bg-warning-subtle text-dark border border-warning-subtle">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="pe-4 text-end">
+                                    {% if offer.status == 'Pending' %}
+                                        <div class="d-inline-flex gap-1">
+                                            <form method="POST" action="{{ url_for('respond_requirement_offer', offer_id=offer.offer_id) }}">
+                                                <input type="hidden" name="action" value="Accepted">
+                                                <button type="submit" class="btn btn-primary btn-sm rounded-2">Accept</button>
+                                            </form>
+                                            <form method="POST" action="{{ url_for('respond_requirement_offer', offer_id=offer.offer_id) }}">
+                                                <input type="hidden" name="action" value="Rejected">
+                                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-2">Reject</button>
+                                            </form>
+                                        </div>
+                                    {% elif offer.status == 'Accepted' %}
+                                        <div class="d-inline-flex flex-column align-items-end gap-1 small">
+                                            {% if offer.farmer_phone %}
+                                                <a href="tel:{{ offer.farmer_phone }}" class="btn btn-sm btn-outline-primary rounded-2 py-0 px-2">
+                                                    <i class="bi bi-telephone me-1"></i>{{ offer.farmer_phone }}
+                                                </a>
+                                            {% endif %}
+                                            {% if offer.farmer_email %}
+                                                <a href="mailto:{{ offer.farmer_email }}" class="text-muted-kc text-decoration-none">
+                                                    <i class="bi bi-envelope me-1"></i>{{ offer.farmer_email }}
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    {% else %}
+                                        <span class="small text-muted-kc">No action</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-4 text-center text-muted-kc small">
+                No farmers have sent offers on your requirements yet.
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- SECTION 2: BUYER'S OWN POSTED REQUIREMENTS -->
+    <div class="kc-card bg-white overflow-hidden">
+        <div class="p-3 p-md-4 border-bottom d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="h6 fw-bold text-forest mb-0">My Posted Bulk Requirements</h2>
+                <p class="small text-muted-kc mb-0">Requirements visible to farmers across Gujarat.</p>
+            </div>
+            <span class="badge bg-butter text-forest rounded-pill">{{ requirements | length }} Posted</span>
+        </div>
+
+        {% if requirements %}
+            <div class="table-responsive">
+                <table class="table table-kc mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Crop</th>
+                            <th>Quantity</th>
+                            <th>Target Price</th>
+                            <th>Location</th>
+                            <th>Required By</th>
+                            <th>Status</th>
+                            <th class="pe-4 text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requirements %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-semibold text-forest">{{ req.crop_name }}</div>
+                                    {% if req.description %}
+                                        <div class="small text-muted-kc">{{ req.description }}</div>
+                                    {% endif %}
+                                </td>
+                                <td>{{ req.quantity }} {{ req.unit }}</td>
+                                <td>
+                                    {% if req.expected_price %}
+                                        ₹{{ req.expected_price }} / {{ req.unit }}
+                                    {% else %}
+                                        <span class="text-muted-kc">Negotiable</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ req.location }}</td>
+                                <td class="small">{{ req.required_date }}</td>
+                                <td>
+                                    {% if req.status == 'Open' %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">Open</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-subtle text-secondary border">Closed</span>
+                                    {% endif %}
+                                </td>
+                                <td class="pe-4 text-end">
+                                    {% if req.status == 'Open' %}
+                                        <form method="POST" action="{{ url_for('close_requirement', requirement_id=req.requirement_id) }}" class="d-inline">
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm rounded-2">Mark Closed</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="small text-muted-kc">Closed</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-4 text-center">
+                <p class="small text-muted-kc mb-2">You haven't posted any crop requirements yet.</p>
+                <a href="{{ url_for('post_requirement') }}" class="btn btn-primary btn-sm rounded-2">Post Your First Requirement</a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

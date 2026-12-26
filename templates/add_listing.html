@@ -1,96 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Add New Listing | KisaanConnect{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Crop Listing | KisaanConnect</title>
-</head>
-<body>
+{% block content %}
+<div class="container py-4">
 
-    <h2>Add Crop Listing</h2>
+    <div class="mb-3">
+        <a href="{{ url_for('farmer_dashboard') }}" class="text-decoration-none small fw-medium text-forest">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+    </div>
 
-    <form method="POST" action="{{ url_for('add_listing') }}">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="kc-card p-4 bg-white">
+                <div class="pb-3 mb-4 border-bottom">
+                    <h1 class="h4 fw-bold text-forest mb-1">Add New Crop Listing</h1>
+                    <p class="small text-muted-kc mb-0">
+                        Publish your available produce for Gujarat buyers. You can also set a regional truckload target to pool nearby orders before dispatch.
+                    </p>
+                </div>
 
-        <p>
-            <label for="crop">Select Crop</label>
-            <select id="crop" name="crop_id" required>
-                <option value="">Choose a crop</option>
+                {% if message %}
+                    <div class="alert alert-warning py-2 small rounded-2 mb-3" role="alert">
+                        <i class="bi bi-exclamation-circle me-1"></i>{{ message }}
+                    </div>
+                {% endif %}
 
-                {% for crop in crops %}
-                    <option value="{{ crop.crop_id }}">
-                        {{ crop.crop_name }}
-                    </option>
-                {% endfor %}
-            </select>
-        </p>
+                <form method="POST" action="{{ url_for('add_listing') }}">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="cropId" class="form-label small fw-medium">Crop *</label>
+                            <select id="cropId" name="crop_id" class="form-select" required>
+                                <option value="" disabled selected>Select a crop</option>
+                                {% for crop in crops %}
+                                    <option value="{{ crop.crop_id }}">{{ crop.crop_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="variety" class="form-label small fw-medium">Variety (Optional)</label>
+                            <input type="text" id="variety" name="variety" class="form-control" maxlength="100" placeholder="e.g. Lokwan, Bhalia, Desi">
+                        </div>
+                    </div>
 
-        <p>
-            <label for="variety">Crop Variety</label>
-            <input type="text" id="variety" name="variety"
-                   maxlength="100"
-                   placeholder="e.g. Sharbati Wheat">
-        </p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="quantity" class="form-label small fw-medium">Available Quantity *</label>
+                            <input type="number" id="quantity" name="quantity" class="form-control" step="0.01" min="0.01" placeholder="e.g. 50" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="unit" class="form-label small fw-medium">Unit *</label>
+                            <select id="unit" name="unit" class="form-select" required>
+                                <option value="Quintal" selected>Quintal (100 Kg)</option>
+                                <option value="Kg">Kg</option>
+                                <option value="Ton">Ton</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="expectedPrice" class="form-label small fw-medium">Expected Price (₹ per unit) *</label>
+                            <input type="number" id="expectedPrice" name="expected_price" class="form-control" step="0.01" min="0.01" placeholder="e.g. 2700" required>
+                        </div>
+                    </div>
 
-        <p>
-            <label for="quantity">Quantity</label>
-            <input type="number" id="quantity" name="quantity"
-                   min="0.01" step="0.01" required>
-        </p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="location" class="form-label small fw-medium">District / Town *</label>
+                            <input type="text" id="location" name="location" list="gujaratDistrictList" class="form-control" maxlength="150" placeholder="e.g. Rajkot, Anand" required>
+                            <datalist id="gujaratDistrictList">
+                                <option value="Ahmedabad"><option value="Rajkot"><option value="Surat"><option value="Vadodara">
+                                <option value="Anand"><option value="Mehsana"><option value="Bhavnagar"><option value="Jamnagar">
+                                <option value="Junagadh"><option value="Gandhinagar"><option value="Kheda"><option value="Amreli">
+                                <option value="Surendranagar"><option value="Botad"><option value="Morbi"><option value="Navsari">
+                                <option value="Sabarkantha"><option value="Banaskantha"><option value="Valsad"><option value="Tapi">
+                            </datalist>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="qualityGrade" class="form-label small fw-medium">Quality Grade</label>
+                            <select id="qualityGrade" name="quality_grade" class="form-select">
+                                <option value="">Not specified</option>
+                                <option value="A">Grade A (Premium)</option>
+                                <option value="B">Grade B (Standard)</option>
+                                <option value="C">Grade C (Economy)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="harvestDate" class="form-label small fw-medium">Harvest Date</label>
+                            <input type="date" id="harvestDate" name="harvest_date" class="form-control">
+                        </div>
+                    </div>
 
-        <p>
-            <label for="unit">Unit</label>
-            <select id="unit" name="unit" required>
-                <option value="Kg">Kg</option>
-                <option value="Quintal">Quintal</option>
-                <option value="Ton">Ton</option>
-            </select>
-        </p>
+                    <!-- Optional Regional Bulk Pooling Section -->
+                    <div class="p-3 rounded-3 bg-butter border mb-3">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-truck text-forest"></i>
+                            <label for="targetPoolQty" class="form-label small fw-bold text-forest mb-0">
+                                Regional Bulk Booking Target (Optional)
+                            </label>
+                        </div>
+                        <p class="small text-muted-kc mb-2">
+                            Want to wait until enough buyers from the same region book to fill a full truckload? Enter your target dispatch quantity (in the same unit selected above).
+                        </p>
+                        <input type="number" id="targetPoolQty" name="target_pool_qty" class="form-control form-control-sm" step="0.01" min="0.01" placeholder="e.g. 100 (leave blank for standard direct sale)">
+                    </div>
 
-        <p>
-            <label for="expected_price">Expected Price per Unit (₹)</label>
-            <input type="number" id="expected_price"
-                   name="expected_price"
-                   min="0.01" step="0.01" required>
-        </p>
+                    <div class="mb-4">
+                        <label for="description" class="form-label small fw-medium">Notes / Description (Optional)</label>
+                        <textarea id="description" name="description" rows="3" class="form-control" placeholder="Mention organic practices, moisture level, packing type, etc."></textarea>
+                    </div>
 
-        <p>
-            <label for="location">Location</label>
-            <input type="text" id="location" name="location"
-                   maxlength="150"
-                   placeholder="Village, District, State" required>
-        </p>
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('my_listings') }}" class="btn btn-outline-secondary rounded-2 px-3">Cancel</a>
+                        <button type="submit" class="btn btn-primary rounded-2 px-4">
+                            <i class="bi bi-check2 me-1"></i>Publish Listing
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
-        <p>
-            <label for="harvest_date">Harvest Date</label>
-            <input type="date" id="harvest_date" name="harvest_date">
-        </p>
-
-        <p>
-            <label for="quality_grade">Quality Grade</label>
-            <select id="quality_grade" name="quality_grade">
-                <option value="">Select Quality</option>
-                <option value="A">Grade A - Premium</option>
-                <option value="B">Grade B - Good</option>
-                <option value="C">Grade C - Average</option>
-            </select>
-        </p>
-
-        <p>
-            <label for="description">Additional Description</label>
-            <textarea id="description" name="description"
-                      rows="4"
-                      placeholder="Describe the crop quality, condition or other details..."></textarea>
-        </p>
-
-        <button type="submit">Publish Listing</button>
-
-    </form>
-
-    {% if message %}
-        <p>{{ message }}</p>
-    {% endif %}
-
-</body>
-</html>
-    
+</div>
+{% endblock %}

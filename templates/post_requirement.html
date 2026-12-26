@@ -1,160 +1,95 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% extends "base.html" %}
+{% block title %}Post Crop Requirement | KisaanConnect{% endblock %}
 
-    <title>Post Requirement | KisaanConnect</title>
+{% block content %}
+<div class="container py-4">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-</head>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="{{ url_for('buyer_dashboard') }}" class="text-decoration-none small fw-medium text-forest">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+        <a href="{{ url_for('my_requirements') }}" class="text-decoration-none small fw-medium text-forest">
+            View My Posted Requirements <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
 
-<body class="bg-light">
-
-<main class="container py-5">
-
-    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
-        <div class="card-body p-4">
-
-            <h2 class="text-success mb-3">Post Requirement</h2>
-
-            <p class="text-muted">
-                Tell farmers what produce you need.
-            </p>
-
-            {% if message %}
-                <div class="alert alert-warning">
-                    {{ message }}
-                </div>
-            {% endif %}
-
-            <form method="POST" action="{{ url_for('post_requirement') }}">
-
-                <!-- Crop -->
-                <div class="mb-3">
-                    <label for="crop" class="form-label">Crop</label>
-
-                    <select id="crop" name="crop_id"
-                            class="form-select" required>
-
-                        <option value="">Select a crop</option>
-
-                        {% for crop in crops %}
-                            <option value="{{ crop.crop_id }}">
-                                {{ crop.crop_name }}
-                            </option>
-                        {% endfor %}
-
-                    </select>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="kc-card p-4 bg-white">
+                <div class="pb-3 mb-4 border-bottom">
+                    <h1 class="h4 fw-bold text-forest mb-1">Post a Bulk Crop Requirement</h1>
+                    <p class="small text-muted-kc mb-0">
+                        Let Gujarat farmers know what you need. Farmers will send supply offers directly to your <em>My Requirements</em> page.
+                    </p>
                 </div>
 
-                <!-- Quantity -->
-                <div class="mb-3">
-                    <label for="quantity" class="form-label">
-                        Required Quantity
-                    </label>
+                {% if message %}
+                    <div class="alert alert-warning py-2 small rounded-2 mb-3" role="alert">
+                        <i class="bi bi-exclamation-circle me-1"></i>{{ message }}
+                    </div>
+                {% endif %}
 
-                    <input type="number"
-                           id="quantity"
-                           name="quantity"
-                           class="form-control"
-                           placeholder="Enter quantity"
-                           min="0.01"
-                           step="0.01"
-                           required>
-                </div>
+                <form method="POST" action="{{ url_for('post_requirement') }}">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="reqCrop" class="form-label small fw-medium">Crop Needed *</label>
+                            <select id="reqCrop" name="crop_id" class="form-select" required>
+                                <option value="" disabled selected>Select a crop</option>
+                                {% for crop in crops %}
+                                    <option value="{{ crop.crop_id }}">{{ crop.crop_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="reqLocation" class="form-label small fw-medium">Delivery District / City *</label>
+                            <input type="text" id="reqLocation" name="location" list="reqDistricts" class="form-control" placeholder="e.g. Ahmedabad, Rajkot, Surat" required>
+                            <datalist id="reqDistricts">
+                                <option value="Ahmedabad"><option value="Rajkot"><option value="Surat"><option value="Vadodara">
+                                <option value="Anand"><option value="Mehsana"><option value="Bhavnagar"><option value="Jamnagar">
+                                <option value="Junagadh"><option value="Gandhinagar"><option value="Valsad"><option value="Tapi">
+                            </datalist>
+                        </div>
+                    </div>
 
-                <!-- Unit -->
-                <div class="mb-3">
-                    <label for="unit" class="form-label">Unit</label>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="reqQty" class="form-label small fw-medium">Quantity Needed *</label>
+                            <input type="number" id="reqQty" name="quantity" class="form-control" step="0.01" min="0.01" placeholder="e.g. 50" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="reqUnit" class="form-label small fw-medium">Unit *</label>
+                            <select id="reqUnit" name="unit" class="form-select" required>
+                                <option value="Quintal" selected>Quintal (100 Kg)</option>
+                                <option value="Kg">Kg</option>
+                                <option value="Ton">Ton</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="reqPrice" class="form-label small fw-medium">Target Price (₹/unit)</label>
+                            <input type="number" id="reqPrice" name="expected_price" class="form-control" step="0.01" min="0.01" placeholder="Optional">
+                        </div>
+                    </div>
 
-                    <select id="unit" name="unit"
-                            class="form-select" required>
+                    <div class="mb-3">
+                        <label for="reqDate" class="form-label small fw-medium">Required By Date *</label>
+                        <input type="date" id="reqDate" name="required_date" class="form-control" required>
+                    </div>
 
-                        <option value="Kg">Kg</option>
-                        <option value="Quintal">Quintal</option>
-                        <option value="Ton">Ton</option>
+                    <div class="mb-4">
+                        <label for="reqDesc" class="form-label small fw-medium">Quality / Delivery Notes (Optional)</label>
+                        <textarea id="reqDesc" name="description" rows="3" class="form-control" placeholder="e.g. Need Grade A sorted stock, moisture below 12%"></textarea>
+                    </div>
 
-                    </select>
-                </div>
-
-                <!-- Expected Price -->
-                <div class="mb-3">
-                    <label for="price" class="form-label">
-                        Expected Price per Unit (₹, optional)
-                    </label>
-
-                    <input type="number"
-                           id="price"
-                           name="expected_price"
-                           class="form-control"
-                           placeholder="Enter expected price"
-                           min="1.0"
-                           step="0.01">
-                </div>
-
-                <!-- Location -->
-                <div class="mb-3">
-                    <label for="location" class="form-label">
-                        Location
-                    </label>
-
-                    <input type="text"
-                           id="location"
-                           name="location"
-                           class="form-control"
-                           placeholder="Enter city or district"
-                           maxlength="150"
-                           required>
-                </div>
-
-                <!-- Required Date -->
-                <div class="mb-3">
-                    <label for="date" class="form-label">
-                        Required Date
-                    </label>
-
-                    <input type="date"
-                           id="date"
-                           name="required_date"
-                           class="form-control"
-                           required>
-                </div>
-
-                <!-- Description -->
-                <div class="mb-3">
-                    <label for="description" class="form-label">
-                        Description (optional)
-                    </label>
-
-                    <textarea id="description"
-                              name="description"
-                              class="form-control"
-                              rows="4"
-                              placeholder="Enter quality or other requirements"></textarea>
-                </div>
-
-                <!-- Buttons -->
-                <div class="d-flex flex-wrap gap-2 mt-4">
-
-                    <button type="submit" class="btn btn-success">
-                        Publish Requirement
-                    </button>
-
-                    <a href="{{ url_for('buyer_dashboard') }}"
-                       class="btn btn-secondary">
-                        Back to Dashboard
-                    </a>
-
-                </div>
-
-            </form>
-
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('my_requirements') }}" class="btn btn-outline-secondary rounded-2 px-3">Cancel</a>
+                        <button type="submit" class="btn btn-primary rounded-2 px-4">
+                            <i class="bi bi-check2 me-1"></i>Publish Requirement
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
-</main>
-
-</body>
-</html>
+</div>
+{% endblock %}

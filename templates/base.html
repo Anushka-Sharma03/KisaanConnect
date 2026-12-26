@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KisaanConnect — Gujarat Agri Marketplace{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Shared App Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- ================= SHARED ROLE-BASED NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-kc sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-5 d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+                <i class="bi bi-leaf-fill text-wheat"></i>
+                <span>KisaanConnect</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                {% set current_role = session.get("role") %}
+                {% set current_name = session.get("name") %}
+
+                {% if session.get("user_id") %}
+                    {% if current_role == "farmer" %}
+                        <!-- FARMER NAVIGATION -->
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.endpoint == 'farmer_dashboard' %}active{% endif %}" href="{{ url_for('farmer_dashboard') }}">
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle {% if request.endpoint in ['my_listings', 'add_listing', 'edit_listing'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    My Crops
+                                </a>
+                                <ul class="dropdown-menu rounded-3 mt-lg-2">
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('my_listings') }}"><i class="bi bi-list-ul me-2 text-forest"></i>My Listings &amp; Batches</a></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('add_listing') }}"><i class="bi bi-plus-circle me-2 text-forest"></i>Add New Listing</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.endpoint == 'received_enquiries' %}active{% endif %}" href="{{ url_for('received_enquiries') }}">
+                                    Enquiries
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.endpoint == 'buyer_requirements' %}active{% endif %}" href="{{ url_for('buyer_requirements') }}">
+                                    Buyer Demands
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle {% if request.endpoint in ['mandi_prices', 'msp_prices', 'price_comparison'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Market Prices
+                                </a>
+                                <ul class="dropdown-menu rounded-3 mt-lg-2">
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('mandi_prices') }}"><i class="bi bi-shop-window me-2 text-forest"></i>Gujarat Mandi Prices</a></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('msp_prices') }}"><i class="bi bi-shield-check me-2 text-forest"></i>MSP Rates</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('price_comparison') }}"><i class="bi bi-bar-chart-line me-2 text-forest"></i>Mandi vs. MSP</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+                            </li>
+                        </ul>
+
+                    {% elif current_role == "buyer" %}
+                        <!-- BUYER NAVIGATION -->
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.endpoint == 'buyer_dashboard' %}active{% endif %}" href="{{ url_for('buyer_dashboard') }}">
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.endpoint in ['available_listings', 'send_enquiry'] %}active{% endif %}" href="{{ url_for('available_listings') }}">
+                                    Browse Crops
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.endpoint == 'my_enquiries' %}active{% endif %}" href="{{ url_for('my_enquiries') }}">
+                                    My Bookings
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle {% if request.endpoint in ['my_requirements', 'post_requirement'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Requirements
+                                </a>
+                                <ul class="dropdown-menu rounded-3 mt-lg-2">
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('my_requirements') }}"><i class="bi bi-clipboard-check me-2 text-forest"></i>My Requirements &amp; Offers</a></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('post_requirement') }}"><i class="bi bi-clipboard2-plus me-2 text-forest"></i>Post New Requirement</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle {% if request.endpoint in ['mandi_prices', 'msp_prices', 'price_comparison'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Market Prices
+                                </a>
+                                <ul class="dropdown-menu rounded-3 mt-lg-2">
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('mandi_prices') }}"><i class="bi bi-shop-window me-2 text-forest"></i>Gujarat Mandi Prices</a></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('msp_prices') }}"><i class="bi bi-shield-check me-2 text-forest"></i>MSP Rates</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('price_comparison') }}"><i class="bi bi-bar-chart-line me-2 text-forest"></i>Mandi vs. MSP</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+                            </li>
+                        </ul>
+                    {% endif %}
+
+                    <!-- Logged-In User Profile & Logout -->
+                    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 mt-2 mt-lg-0">
+                        <a href="{{ url_for('profile') }}" class="btn btn-sm text-white d-flex align-items-center gap-2 text-nowrap {% if request.endpoint == 'profile' %}bg-white bg-opacity-10{% endif %}">
+                            <i class="bi bi-person-circle text-wheat"></i>
+                            <span>{{ current_name or 'Profile' }}</span>
+                            {% if current_role %}
+                                <span class="badge bg-butter text-forest rounded-pill">{{ current_role | capitalize }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm px-3 rounded-2 text-nowrap">
+                            Logout
+                        </a>
+                    </div>
+
+                {% else %}
+                    <!-- VISITOR NAVIGATION -->
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'mandi_prices' %}active{% endif %}" href="{{ url_for('mandi_prices') }}">Mandi Prices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'msp_prices' %}active{% endif %}" href="{{ url_for('msp_prices') }}">MSP Rates</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'price_comparison' %}active{% endif %}" href="{{ url_for('price_comparison') }}">Price Comparison</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-column flex-lg-row gap-2 mt-2 mt-lg-0">
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm px-3 rounded-2">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-wheat btn-sm px-3 rounded-2">Register</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= FLASH ALERTS ================= -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 mb-2 py-2 small" role="alert">
+                        {{ msg }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ================= COMPACT FOOTER ================= -->
+    <footer class="bg-white border-top py-3 mt-5">
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted-kc">
+                <div class="d-flex align-items-center gap-2 fw-semibold text-forest">
+                    <i class="bi bi-leaf-fill text-wheat"></i>
+                    <span>KisaanConnect &middot; Gujarat</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="text-decoration-none text-muted-kc" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Support</a>
+                    <span>&copy; 2026 KisaanConnect</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= GLOBAL CONTACT US MODAL ================= -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-3 shadow">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold text-forest" id="contactModalLabel">Contact KisaanConnect</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="POST" action="{{ url_for('contact') }}">
+                    <div class="modal-body">
+                        <p class="small text-muted-kc mb-3">
+                            Need help with a crop listing, mandi rate, or bulk booking in Gujarat? Send us a note.
+                        </p>
+                        <div class="mb-3">
+                            <label for="modalName" class="form-label small fw-medium">Your Name</label>
+                            <input type="text" id="modalName" name="name" class="form-control" value="{{ session.get('name', '') }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modalPhone" class="form-label small fw-medium">Phone or Email</label>
+                            <input type="text" id="modalPhone" name="contact_info" class="form-control" placeholder="10-digit phone or email" required>
+                        </div>
+                        <div class="mb-2">
+                            <label for="modalMessage" class="form-label small fw-medium">Message</label>
+                            <textarea id="modalMessage" name="message" rows="3" class="form-control" placeholder="How can we help?" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-2" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary btn-sm px-3 rounded-2">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

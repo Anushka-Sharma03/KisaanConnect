@@ -1,6 +1,4 @@
-
 from decimal import Decimal, InvalidOperation
-
 from database.db import get_db_connection
 
 
@@ -11,58 +9,46 @@ def save_listing(
     unit,
     price,
     location,
-    variety=None,
-    harvest_date=None,
-    quality_grade=None,
-    description=None
+    variety="",
+    harvest_date="",
+    quality_grade="",
+    description="",
+    target_pool_qty=None,
 ):
+    if not all([farmer_id, crop_id, quantity, unit, price, location]):
+        raise ValueError("Please fill in all required fields.")
 
-    # Validate farmer and crop IDs
-    if not str(farmer_id).isdigit() or int(farmer_id) <= 0:
-        raise ValueError("Invalid farmer ID.")
-
-    if not str(crop_id).isdigit() or int(crop_id) <= 0:
-        raise ValueError("Please select a valid crop.")
-
-    # Validate quantity and price
     try:
-        quantity = Decimal(str(quantity))
-        price = Decimal(str(price))
-    except (InvalidOperation, ValueError):
+        crop_id = int(crop_id)
+        qty_val = Decimal(str(quantity))
+        price_val = Decimal(str(price))
+    except (ValueError, InvalidOperation):
         raise ValueError("Quantity and price must be valid numbers.")
 
-    if not quantity.is_finite() or quantity <= 0:
-        raise ValueError("Quantity must be greater than zero.")
+    if qty_val <= 0 or price_val <= 0:
+        raise ValueError("Quantity and price must be greater than zero.")
 
-    if not price.is_finite() or price <= 0:
-        raise ValueError("Price must be greater than zero.")
-
-    # Validate unit
     if unit not in {"Kg", "Quintal", "Ton"}:
-        raise ValueError("Please select a valid unit.")
-
-    # Validate location
-    location = location.strip()
-
-    if not location:
-        raise ValueError("Location is required.")
+        raise ValueError("Invalid unit selected.")
 
     if len(location) > 150:
         raise ValueError("Location must be 150 characters or fewer.")
 
-    # Validate optional fields
-    variety = variety.strip() if variety else None
-    description = description.strip() if description else None
-    harvest_date = harvest_date or None
+    if variety and len(variety) > 100:
+        raise ValueError("Variety must be 100 characters or fewer.")
 
-    if quality_grade == "":
-        quality_grade = None
+    clean_grade = quality_grade if quality_grade in {"A", "B", "C"} else None
 
-    if quality_grade not in {None, "A", "B", "C"}:
-        raise ValueError("Please select a valid quality grade.")
+    pool_val = None
+    if target_pool_qty is not None and str(target_pool_qty).strip() != "":
+        try:
+            pool_val = Decimal(str(target_pool_qty))
+            if pool_val <= 0:
+                raise ValueError("Target truckload quantity must be greater than zero.")
+        except InvalidOperation:
+            raise ValueError("Target truckload quantity must be a valid number.")
 
     connection = get_db_connection()
-
     if connection is None:
         raise RuntimeError("Database connection failed.")
 
@@ -72,36 +58,26 @@ def save_listing(
         cursor.execute(
             """
             INSERT INTO produce_listings
-                (
-                    farmer_id,
-                    crop_id,
-                    variety,
-                    quantity,
-                    unit,
-                    expected_price,
-                    harvest_date,
-                    quality_grade,
-                    location,
-                    description
-                )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                (farmer_id, crop_id, variety, quantity, unit, expected_price,
+                 harvest_date, quality_grade, location, description,
+                 target_pool_qty, pool_status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Open')
             """,
             (
-                int(farmer_id),
-                int(crop_id),
-                variety,
-                quantity,
+                farmer_id,
+                crop_id,
+                variety or None,
+                qty_val,
                 unit,
-                price,
-                harvest_date,
-                quality_grade,
+                price_val,
+                harvest_date or None,
+                clean_grade,
                 location,
-                description
-            )
+                description or None,
+                pool_val,
+            ),
         )
-
         connection.commit()
-
         return cursor.lastrowid
 
     except Exception:
