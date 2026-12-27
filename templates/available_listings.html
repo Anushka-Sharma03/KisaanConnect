@@ -151,50 +151,11 @@
                             </div>
                         {% endif %}
 
-                        <!-- Regional Bulk Pool / Truckload Progress -->
-                        {% if item.target_pool_qty %}
-    {% set booked = item.booked_qty | float %}
-    {% set target = item.target_pool_qty | float %}
-    {% set still_needed = (target - booked) if (target - booked) > 0 else 0 %}
-    {% set raw_pct = ((booked / target) * 100) if target > 0 else 0 %}
-    {% set pct = 100 if raw_pct > 100 else (raw_pct | round(0) | int) %}
-
-    <div class="p-3 rounded-3 bg-butter border my-2">
-        <div class="d-flex justify-content-between align-items-center small mb-1">
-            <span class="fw-semibold text-forest">
-                <i class="bi bi-truck me-1"></i>Group Truckload ({{ item.location }})
-            </span>
-            {% if item.pool_status == 'Ready to Dispatch' %}
-                <span class="badge bg-success text-white">Ready to Dispatch</span>
-            {% elif booked >= target %}
-                <span class="badge bg-primary text-white">Target Reached</span>
-            {% else %}
-                <span class="badge bg-warning text-dark">Open for Booking</span>
-            {% endif %}
-        </div>
-        <div class="progress my-1" style="height: 7px;">
-            <div class="progress-bar bg-forest" role="progressbar" style="width: {{ pct }}%;" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
-        </div>
-        <div class="d-flex flex-wrap justify-content-between gap-2 small text-muted-kc mt-1">
-            <span>Booked: <strong>{{ "%.2f"|format(booked) }} / {{ "%.2f"|format(target) }} {{ item.unit }}</strong></span>
-            <span>Still needed: <strong>{{ "%.2f"|format(still_needed) }} {{ item.unit }}</strong></span>
-            <span>{{ item.booked_buyers_count }} buyer{{ 's' if item.booked_buyers_count != 1 else '' }}</span>
-        </div>
-        <div class="small text-muted-kc mt-1" style="font-size: 0.78rem;">
-            Dispatch unlocks once the target is met. If unfilled, buyers can cancel or coordinate direct farm pickup.
-        </div>
-    </div>
-{% endif %}
-
                         <!-- Action Footer -->
                         <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
                             <span class="small text-muted-kc">Direct farmer trade &middot; 0% commission</span>
                             <a href="{{ url_for('send_enquiry', listing_id=item.listing_id) }}" class="btn btn-primary btn-sm px-3 rounded-2">
-                                {% if item.target_pool_qty %}
-                                    <i class="bi bi-box-seam me-1"></i>Book Share / Enquire
-                                {% else %}
-                                    <i class="bi bi-send me-1"></i>Send Enquiry
-                                {% endif %}
+                                <i class="bi bi-send me-1"></i>Send Enquiry
                             </a>
                         </div>
                     </div>
@@ -205,7 +166,7 @@
         <div class="kc-card p-5 bg-white text-center">
             <i class="bi bi-search fs-2 text-muted-kc d-block mb-2"></i>
             <h2 class="h6 fw-bold text-forest mb-1">No matching crops found</h2>
-            <p class="small text-muted-kc mb-3">Try clearing your filters or post a bulk requirement so farmers can contact you.</p>
+            <p class="small text-muted-kc mb-3">Try clearing your filters or post a crop requirement so farmers can contact you.</p>
             <div class="d-flex justify-content-center gap-2">
                 <a href="{{ url_for('available_listings') }}" class="btn btn-outline-primary btn-sm rounded-2">Show All Crops</a>
                 <a href="{{ url_for('post_requirement') }}" class="btn btn-primary btn-sm rounded-2">Post Requirement</a>

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <a href="{{ url_for('buyer_dashboard' if role == 'buyer' else 'farmer_dashboard') }}"
+       class="text-decoration-none">
+        ← Back to Dashboard
+    </a>
+
+    <h1 class="h3 mt-3 mb-4">My Orders</h1>
+
+    {% for order in orders %}
+        <section class="card mb-4 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">
+                    Order #{{ order.order_id }} — {{ order.crop_name }}
+                    {% if order.variety %}({{ order.variety }}){% endif %}
+                </h2>
+
+                {% if role == 'buyer' %}
+                    <p>Farmer: {{ order.farmer_name }}</p>
+                {% else %}
+                    <p>Buyer: {{ order.buyer_name }}</p>
+                {% endif %}
+
+                <p class="mb-1">Quantity: {{ order.offered_quantity }} {{ order.unit }}</p>
+                <p class="mb-1">Agreed price: ₹{{ order.offered_price }} per {{ order.unit }}</p>
+                <p class="mb-3">
+                    Crop payment total:
+                    ₹{{ "%.2f"|format(order.offered_quantity * order.offered_price) }}
+                </p>
+
+                <hr>
+
+                <h3 class="h6">Inspection: {{ order.inspection_status }}</h3>
+
+                {% if order.inspection_reason %}
+                    <p class="small text-muted">Inspection note: {{ order.inspection_reason }}</p>
+                {% endif %}
+
+                {% if role == 'buyer' and order.inspection_status == 'Pending' %}
+                    <div class="d-flex flex-column gap-3 mt-3">
+                        <form method="POST"
+                              action="{{ url_for('submit_order_inspection', order_id=order.order_id) }}">
+                            <input type="hidden" name="decision" value="Accepted">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Accept Inspection
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('submit_order_inspection', order_id=order.order_id) }}">
+                            <input type="hidden" name="decision" value="Rejected">
+                            <label class="form-label small">Reason for rejecting the produce</label>
+                            <textarea name="inspection_reason"
+                                      class="form-control mb-2"
+                                      rows="2"
+                                      required></textarea>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Reject Inspection
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+                {% if order.inspection_status == 'Rejected' %}
+                    <div class="alert alert-warning mt-3 mb-0">
+                        Inspection was rejected. Crop payment is not required.
+                    </div>
+                {% endif %}
+
+                <hr>
+
+                <h3 class="h6">Transport: {{ order.transport_status }}</h3>
+                <p class="small mb-1">
+                    Transport cost payer: Buyer
+                </p>
+
+                {% if order.transport_details %}
+                    <p class="small mb-1">Transport details: {{ order.transport_details }}</p>
+                    <p class="small mb-2">Transport cost: ₹{{ order.transport_cost }}</p>
+                {% endif %}
+
+                {% if role == 'buyer'
+                      and order.inspection_status == 'Accepted'
+                      and order.transport_status == 'Pending' %}
+                    <form method="POST"
+                          action="{{ url_for('arrange_order_transport', order_id=order.order_id) }}"
+                          class="mt-3">
+                        <label class="form-label small">Transporter and vehicle details</label>
+                        <input type="text"
+                               name="transport_details"
+                               class="form-control mb-2"
+                               placeholder="Transporter, phone, vehicle number"
+                               maxlength="255"
+                               required>
+
+                        <label class="form-label small">Transport cost (₹)</label>
+                        <input type="number"
+                               name="transport_cost"
+                               class="form-control mb-2"
+                               min="0"
+                               step="0.01"
+                               value="0"
+                               required>
+
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Save Transport
+                        </button>
+                    </form>
+                {% endif %}
+
+                <hr>
+
+                <h3 class="h6">Payment: {{ order.payment_status }}</h3>
+
+                {% if order.payment_method %}
+                    <p class="small mb-1">Method: {{ order.payment_method }}</p>
+                {% endif %}
+                {% if order.payment_reference %}
+                    <p class="small mb-1">Reference: {{ order.payment_reference }}</p>
+                {% endif %}
+
+                {% if role == 'buyer'
+                      and order.inspection_status == 'Accepted'
+                      and order.transport_status == 'Arranged'
+                      and order.payment_status == 'Pending'
+                      and not order.payment_method %}
+                    <form method="POST"
+                          action="{{ url_for('record_order_payment', order_id=order.order_id) }}"
+                          class="mt-3">
+                        <p class="small text-muted">
+                            Pay the farmer directly. This form records the payment details;
+                            it does not transfer money.
+                        </p>
+
+                        <label class="form-label small">Payment method</label>
+                        <select name="payment_method" class="form-select mb-2" required>
+                            <option value="">Choose method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                        </select>
+
+                        <label class="form-label small">UPI reference (required for UPI)</label>
+                        <input type="text"
+                               name="payment_reference"
+                               class="form-control mb-2"
+                               maxlength="100">
+
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Record Payment
+                        </button>
+                    </form>
+                {% elif role == 'farmer'
+                      and order.payment_status == 'Pending'
+                      and order.payment_method %}
+                    <p class="small text-muted mt-2">
+                        The buyer has recorded payment details. Confirm only after you have received the money.
+                    </p>
+                    <form method="POST"
+                          action="{{ url_for('confirm_order_payment', order_id=order.order_id) }}">
+                        <button type="submit" class="btn btn-success btn-sm">
+                            Confirm Payment Received
+                        </button>
+                    </form>
+                {% endif %}
+
+                <hr>
+
+                <h3 class="h6">Dispatch: {{ order.dispatch_status }}</h3>
+
+                {% if role == 'farmer'
+                      and order.payment_status == 'Received'
+                      and order.transport_status == 'Arranged'
+                      and order.dispatch_status == 'Not Dispatched' %}
+                    <form method="POST"
+                          action="{{ url_for('dispatch_order', order_id=order.order_id) }}"
+                          class="mt-3">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Mark Order Dispatched
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </section>
+    {% else %}
+        <div class="alert alert-info">
+            You don't have any orders yet.
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

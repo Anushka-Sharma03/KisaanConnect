@@ -11,7 +11,7 @@
             </a>
             <h1 class="h4 fw-bold text-forest mb-1">My Bookings &amp; Enquiries</h1>
             <p class="small text-muted-kc mb-0">
-                Track farmer approval status, regional batch release updates, and unlocked farmer contact details.
+                Track farmer approval status and view contact details after an enquiry is accepted.
             </p>
         </div>
         <a href="{{ url_for('available_listings') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2 text-nowrap">
@@ -33,7 +33,6 @@
                             <th>Farmer</th>
                             <th>Quantity</th>
                             <th>Your Offer</th>
-                            <th>Batch Status</th>
                             <th>Approval</th>
                             <th class="pe-4 text-end">Farmer Contact</th>
                         </tr>
@@ -48,21 +47,6 @@
                                 <td class="fw-medium">{{ enq.farmer_name }}</td>
                                 <td>{{ enq.offered_quantity }} {{ enq.unit }}</td>
                                 <td class="fw-semibold text-forest">₹{{ "%.2f"|format(enq.offered_price) }} / {{ enq.unit }}</td>
-                                <td>
-                                    {% if enq.target_pool_qty %}
-                                        {% if enq.pool_status == 'Ready to Dispatch' %}
-                                            <span class="badge bg-success text-white">
-                                                <i class="bi bi-truck me-1"></i>Ready to Dispatch
-                                            </span>
-                                        {% elif enq.pool_status == 'Dispatched' %}
-                                            <span class="badge bg-secondary text-white">Dispatched</span>
-                                        {% else %}
-                                            <span class="badge bg-butter text-forest border">Pooling Orders</span>
-                                        {% endif %}
-                                    {% else %}
-                                        <span class="small text-muted-kc">Direct Sale</span>
-                                    {% endif %}
-                                </td>
                                 <td>
                                     {% if enq.status == 'Accepted' %}
                                         <span class="badge bg-success-subtle text-success border border-success-subtle">Accepted</span>

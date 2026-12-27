@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Gujarat Mandi Prices | KisaanConnect{% endblock %}
+{% block title %}{{ _('Gujarat Mandi Prices') }} | KisaanConnect{% endblock %}
 
 {% block content %}
 <div class="container py-4">
@@ -8,16 +8,14 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
         <div>
             <a href="{{ url_for('home') }}" class="text-decoration-none small fw-medium text-forest d-inline-block mb-1">
-                <i class="bi bi-arrow-left me-1"></i>{% if session.get("user_id") %}Back to Dashboard{% else %}Back to Home{% endif %}
+                <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Dashboard') if session.get("user_id") else _('Back to Home') }}
             </a>
-            <h1 class="h4 fw-bold text-forest mb-1">Gujarat APMC Mandi Prices</h1>
-            <p class="small text-muted-kc mb-0">
-                Daily wholesale min, max, and modal rates across Gujarat markets (Source: AGMARKNET &middot; All rates in <strong>₹ / Quintal</strong>).
-            </p>
+            <h1 class="h4 fw-bold text-forest mb-1">{{ _('Gujarat APMC Mandi Prices') }}</h1>
+            <p class="small text-muted-kc mb-0">{{ _('Daily wholesale min, max, and modal rates across Gujarat markets (Source: AGMARKNET · All rates in ₹ / Quintal).') }}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="{{ url_for('msp_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">MSP Rates</a>
-            <a href="{{ url_for('price_comparison') }}" class="btn btn-primary btn-sm px-3 rounded-2">Mandi vs. MSP</a>
+            <a href="{{ url_for('msp_prices') }}" class="btn btn-outline-primary btn-sm px-3 rounded-2">{{ _('MSP Rates') }}</a>
+            <a href="{{ url_for('price_comparison') }}" class="btn btn-primary btn-sm px-3 rounded-2">{{ _('Mandi vs. MSP') }}</a>
         </div>
     </div>
 
@@ -25,9 +23,9 @@
     <div class="kc-card p-3 p-md-4 bg-white mb-4">
         <form method="GET" action="{{ url_for('mandi_prices') }}" class="row g-3 align-items-end">
             <div class="col-md-5">
-                <label for="filterCrop" class="form-label small fw-medium text-muted-kc mb-1">Crop / Commodity</label>
+                <label for="filterCrop" class="form-label small fw-medium text-muted-kc mb-1">{{ _('Crop / Commodity') }}</label>
                 <select id="filterCrop" name="crop_id" class="form-select">
-                    <option value="">All Gujarat Crops</option>
+                    <option value="">{{ _('All Gujarat Crops') }}</option>
                     {% for crop in crops %}
                         <option value="{{ crop.crop_id }}" {% if selected_crop == crop.crop_id %}selected{% endif %}>
                             {{ crop.crop_name }}
@@ -37,9 +35,9 @@
             </div>
 
             <div class="col-md-4">
-                <label for="filterDistrict" class="form-label small fw-medium text-muted-kc mb-1">District</label>
+                <label for="filterDistrict" class="form-label small fw-medium text-muted-kc mb-1">{{ _('District') }}</label>
                 <select id="filterDistrict" name="district" class="form-select">
-                    <option value="">All Gujarat Districts</option>
+                    <option value="">{{ _('All Gujarat Districts') }}</option>
                     {% for d in districts %}
                         <option value="{{ d.district }}" {% if selected_district == d.district %}selected{% endif %}>
                             {{ d.district }}
@@ -50,10 +48,10 @@
 
             <div class="col-md-3 d-flex gap-2">
                 <button type="submit" class="btn btn-primary flex-grow-1 rounded-2">
-                    <i class="bi bi-funnel me-1"></i>Filter
+                    <i class="bi bi-funnel me-1"></i>{{ _('Filter') }}
                 </button>
                 {% if selected_crop or selected_district %}
-                    <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-secondary rounded-2">Reset</a>
+                    <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-secondary rounded-2">{{ _('Reset') }}</a>
                 {% endif %}
             </div>
         </form>
@@ -62,8 +60,8 @@
     <!-- Results Table -->
     <div class="kc-card bg-white overflow-hidden">
         <div class="p-3 px-md-4 border-bottom d-flex justify-content-between align-items-center">
-            <span class="small fw-semibold text-forest">Showing {{ prices | length }} mandi price record{{ 's' if prices | length != 1 else '' }}</span>
-            <span class="badge bg-sage text-forest rounded-pill">Unit: ₹ / Quintal (100 Kg)</span>
+            <span class="small fw-semibold text-forest">{{ _('Showing') }} {{ prices | length }} {{ _('mandi price record') if prices | length == 1 else _('mandi price records') }}</span>
+            <span class="badge bg-sage text-forest rounded-pill">{{ _('Unit: ₹ / Quintal (100 Kg)') }}</span>
         </div>
 
         {% if prices %}
@@ -71,13 +69,13 @@
                 <table class="table table-kc table-hover mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-4">Crop &amp; Variety</th>
-                            <th>APMC Mandi</th>
-                            <th>District</th>
-                            <th class="text-end">Min Price</th>
-                            <th class="text-end">Max Price</th>
-                            <th class="text-end">Modal Price</th>
-                            <th class="pe-4 text-end">Date</th>
+                            <th class="ps-4">{{ _('Crop & Variety') }}</th>
+                            <th>{{ _('APMC Mandi') }}</th>
+                            <th>{{ _('District') }}</th>
+                            <th class="text-end">{{ _('Min Price') }}</th>
+                            <th class="text-end">{{ _('Max Price') }}</th>
+                            <th class="text-end">{{ _('Modal Price') }}</th>
+                            <th class="pe-4 text-end">{{ _('Date') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -101,9 +99,9 @@
         {% else %}
             <div class="p-5 text-center">
                 <i class="bi bi-search fs-3 text-muted-kc d-block mb-2"></i>
-                <p class="fw-semibold text-forest mb-1">No mandi price records found</p>
-                <p class="small text-muted-kc mb-3">Try clearing one of the filters to see all available Gujarat APMC rates.</p>
-                <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-primary btn-sm rounded-2">Show All Records</a>
+                <p class="fw-semibold text-forest mb-1">{{ _('No mandi price records found') }}</p>
+                <p class="small text-muted-kc mb-3">{{ _('Try clearing one of the filters to see all available Gujarat APMC rates.') }}</p>
+                <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-primary btn-sm rounded-2">{{ _('Show All Records') }}</a>
             </div>
         {% endif %}
     </div>
