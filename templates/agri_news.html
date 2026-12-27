@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Agriculture News') }} | KisaanConnect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="mb-4">
+        <a href="{{ url_for('home') }}" class="text-decoration-none small text-forest">
+            <i class="bi bi-arrow-left me-1"></i>{{ _('Home') }}
+        </a>
+
+        <h1 class="h3 fw-bold text-forest mt-2 mb-1">
+            {{ _('Agriculture News') }}
+        </h1>
+
+        <p class="text-muted-kc mb-0">
+            {{ _('Farmer-relevant government, weather, and Gujarat news updates.') }}
+        </p>
+        <p class="small text-muted-kc mt-2 mb-3">
+            {{ _('Article text is shown in the publisher’s original language.') }}
+        </p>
+        <a class="btn btn-outline-success btn-sm rounded-2"
+           href="{{ url_for('agri_news', refresh=1) }}">
+            <i class="bi bi-arrow-clockwise me-1"></i>{{ _('Refresh news') }}
+        </a>
+    </div>
+
+    {% if news_items %}
+        <div class="row g-3">
+            {% for item in news_items %}
+                <div class="col-lg-6">
+                    <article class="kc-card bg-white p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <span class="badge bg-sage text-forest">
+                                {{ _(item.category) }}
+                            </span>
+
+                            {% if item.official %}
+                                <span class="small text-success">
+                                    {{ _('Official source') }}
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <h2 class="h5 fw-bold mb-2">
+                            <a href="{{ item.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="text-decoration-none text-forest">
+                                {{ item.title }}
+                            </a>
+                        </h2>
+
+                        <div class="small text-muted-kc mb-2">
+                            {{ item.source }}
+                            {% if item.published %}
+                                · {{ item.published }}
+                            {% endif %}
+                        </div>
+
+                        {% if item.summary %}
+                            <p class="small text-muted-kc mb-3">
+                                {{ item.summary }}
+                            </p>
+                        {% endif %}
+
+                        <a href="{{ item.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-primary btn-sm rounded-2 mt-auto">
+                            {{ _('Read original update') }}
+                            <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="kc-card bg-white p-4 text-center">
+            <h2 class="h5 text-forest">
+                {{ _('No recent updates available') }}
+            </h2>
+
+            <p class="small text-muted-kc mb-0">
+                {{ _('A news feed may be temporarily unavailable. Please check the official sources directly.') }}
+            </p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

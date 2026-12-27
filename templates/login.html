@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Login | KisaanConnect{% endblock %}
+{% block title %}{{ _('Login') }} | KisaanConnect{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -7,53 +7,53 @@
         <div class="col-sm-10 col-md-7 col-lg-5 col-xl-4">
             <div class="kc-card p-4 p-md-4 bg-white">
                 <div class="mb-4">
-                    <h1 class="h4 fw-bold text-forest mb-1">Sign in to KisaanConnect</h1>
-                    <p class="small text-muted-kc mb-0">Use your registered email or phone number.</p>
+                    <h1 class="h4 fw-bold text-forest mb-1">{{ _('Sign in to KisaanConnect') }}</h1>
+                    <p class="small text-muted-kc mb-0">{{ _('Use your registered email or phone number.') }}</p>
                 </div>
 
                 {% if message %}
                     <div class="alert alert-danger py-2 small rounded-2 mb-3" role="alert">
-                        <i class="bi bi-exclamation-circle me-1"></i>{{ message }}
+                        <i class="bi bi-exclamation-circle me-1"></i>{{ _(message) }}
                     </div>
                 {% endif %}
 
                 <form method="POST" action="{{ url_for('login') }}">
                     <div class="mb-3">
-                        <label for="loginId" class="form-label small fw-medium">Email or Phone Number</label>
+                        <label for="loginId" class="form-label small fw-medium">{{ _('Email or Phone Number') }}</label>
                         <input
                             type="text"
                             id="loginId"
                             name="login_id"
                             class="form-control"
-                            placeholder="e.g. raju@gmail.com or 9876543210"
+                            placeholder="{{ _('e.g. raju@gmail.com or 9876543210') }}"
                             autocomplete="username"
                             required
                         >
                     </div>
 
                     <div class="mb-4">
-                        <label for="loginPassword" class="form-label small fw-medium">Password</label>
+                        <label for="loginPassword" class="form-label small fw-medium">{{ _('Password') }}</label>
                         <input
                             type="password"
                             id="loginPassword"
                             name="password"
                             class="form-control"
-                            placeholder="Enter your password"
+                            placeholder="{{ _('Enter your password') }}"
                             autocomplete="current-password"
                             required
                         >
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 rounded-2 py-2 fw-medium">
-                        Login
+                        {{ _('Login') }}
                     </button>
                 </form>
 
                 <hr class="my-4">
 
                 <p class="small text-center text-muted-kc mb-0">
-                    New to KisaanConnect?
-                    <a href="{{ url_for('register') }}" class="fw-semibold text-decoration-none">Create an account</a>
+                    {{ _('New to KisaanConnect?') }}
+                    <a href="{{ url_for('register') }}" class="fw-semibold text-decoration-none">{{ _('Create an account') }}</a>
                 </p>
             </div>
         </div>

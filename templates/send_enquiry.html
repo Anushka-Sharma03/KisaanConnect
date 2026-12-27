@@ -15,7 +15,7 @@
             <div class="kc-card p-4 bg-white">
                 <div class="pb-3 mb-4 border-bottom">
                     <h1 class="h4 fw-bold text-forest mb-1">
-                        {% if listing.target_pool_qty %}Book Regional Share{% else %}Send Purchase Enquiry{% endif %}
+                        Send Purchase Enquiry
                     </h1>
                     <p class="small text-muted-kc mb-0">
                         Submit your required quantity and price offer directly to <strong>{{ listing.farmer_name }}</strong>.
@@ -39,16 +39,6 @@
                         </div>
                     </div>
                 </div>
-
-                {% if listing.target_pool_qty %}
-                    <div class="p-3 rounded-3 bg-butter border small mb-4 d-flex gap-2 align-items-start">
-                        <i class="bi bi-truck text-forest mt-1"></i>
-                        <div class="text-muted-kc">
-                            <strong class="text-forest">Regional Bulk Pool Active:</strong>
-                            The farmer is pooling orders in <strong>{{ listing.location }}</strong> up to <strong>{{ listing.target_pool_qty }} {{ listing.unit }}</strong> before releasing the truckload. Once accepted, you can track the batch status in <em>My Bookings</em>.
-                        </div>
-                    </div>
-                {% endif %}
 
                 {% if message %}
                     <div class="alert alert-warning py-2 small rounded-2 mb-3" role="alert">

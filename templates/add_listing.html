@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Add New Listing | KisaanConnect{% endblock %}
+{% block title %}{{ _('Add New Listing') }} | KisaanConnect{% endblock %}
 
 {% block content %}
 <div class="container py-4">
 
     <div class="mb-3">
         <a href="{{ url_for('farmer_dashboard') }}" class="text-decoration-none small fw-medium text-forest">
-            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Dashboard') }}
         </a>
     </div>
 
@@ -14,57 +14,55 @@
         <div class="col-lg-8">
             <div class="kc-card p-4 bg-white">
                 <div class="pb-3 mb-4 border-bottom">
-                    <h1 class="h4 fw-bold text-forest mb-1">Add New Crop Listing</h1>
-                    <p class="small text-muted-kc mb-0">
-                        Publish your available produce for Gujarat buyers. You can also set a regional truckload target to pool nearby orders before dispatch.
-                    </p>
+                    <h1 class="h4 fw-bold text-forest mb-1">{{ _('Add New Crop Listing') }}</h1>
+                    <p class="small text-muted-kc mb-0">{{ _('Publish your available produce for Gujarat buyers.') }}</p>
                 </div>
 
                 {% if message %}
                     <div class="alert alert-warning py-2 small rounded-2 mb-3" role="alert">
-                        <i class="bi bi-exclamation-circle me-1"></i>{{ message }}
+                        <i class="bi bi-exclamation-circle me-1"></i>{{ _(message) }}
                     </div>
                 {% endif %}
 
                 <form method="POST" action="{{ url_for('add_listing') }}">
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <label for="cropId" class="form-label small fw-medium">Crop *</label>
+                            <label for="cropId" class="form-label small fw-medium">{{ _('Crop') }} *</label>
                             <select id="cropId" name="crop_id" class="form-select" required>
-                                <option value="" disabled selected>Select a crop</option>
+                                <option value="" disabled selected>{{ _('Select a crop') }}</option>
                                 {% for crop in crops %}
                                     <option value="{{ crop.crop_id }}">{{ crop.crop_name }}</option>
                                 {% endfor %}
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="variety" class="form-label small fw-medium">Variety (Optional)</label>
+                            <label for="variety" class="form-label small fw-medium">{{ _('Variety (Optional)') }}</label>
                             <input type="text" id="variety" name="variety" class="form-control" maxlength="100" placeholder="e.g. Lokwan, Bhalia, Desi">
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-4">
-                            <label for="quantity" class="form-label small fw-medium">Available Quantity *</label>
+                            <label for="quantity" class="form-label small fw-medium">{{ _('Available Quantity *') }}</label>
                             <input type="number" id="quantity" name="quantity" class="form-control" step="0.01" min="0.01" placeholder="e.g. 50" required>
                         </div>
                         <div class="col-md-4">
-                            <label for="unit" class="form-label small fw-medium">Unit *</label>
+                            <label for="unit" class="form-label small fw-medium">{{ _('Unit *') }}</label>
                             <select id="unit" name="unit" class="form-select" required>
-                                <option value="Quintal" selected>Quintal (100 Kg)</option>
+                                <option value="Quintal" selected>{{ _('Quintal (100 Kg)') }}</option>
                                 <option value="Kg">Kg</option>
                                 <option value="Ton">Ton</option>
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label for="expectedPrice" class="form-label small fw-medium">Expected Price (₹ per unit) *</label>
+                            <label for="expectedPrice" class="form-label small fw-medium">{{ _('Expected Price (₹ per unit) *') }}</label>
                             <input type="number" id="expectedPrice" name="expected_price" class="form-control" step="0.01" min="0.01" placeholder="e.g. 2700" required>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-4">
-                            <label for="location" class="form-label small fw-medium">District / Town *</label>
+                            <label for="location" class="form-label small fw-medium">{{ _('District / Town *') }}</label>
                             <input type="text" id="location" name="location" list="gujaratDistrictList" class="form-control" maxlength="150" placeholder="e.g. Rajkot, Anand" required>
                             <datalist id="gujaratDistrictList">
                                 <option value="Ahmedabad"><option value="Rajkot"><option value="Surat"><option value="Vadodara">
@@ -75,43 +73,85 @@
                             </datalist>
                         </div>
                         <div class="col-md-4">
-                            <label for="qualityGrade" class="form-label small fw-medium">Quality Grade</label>
+                            <label for="qualityGrade" class="form-label small fw-medium">{{ _('Quality Grade') }}</label>
                             <select id="qualityGrade" name="quality_grade" class="form-select">
-                                <option value="">Not specified</option>
-                                <option value="A">Grade A (Premium)</option>
-                                <option value="B">Grade B (Standard)</option>
-                                <option value="C">Grade C (Economy)</option>
+                                <option value="">{{ _('Not specified') }}</option>
+                                <option value="A">{{ _('Grade A (Premium)') }}</option>
+                                <option value="B">{{ _('Grade B (Standard)') }}</option>
+                                <option value="C">{{ _('Grade C (Economy)') }}</option>
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label for="harvestDate" class="form-label small fw-medium">Harvest Date</label>
+                            <label for="harvestDate" class="form-label small fw-medium">{{ _('Harvest Date') }}</label>
                             <input type="date" id="harvestDate" name="harvest_date" class="form-control">
                         </div>
                     </div>
+
+                    <section class="kc-card p-3 bg-sage border mb-3" id="listingPriceInsight"
+                             data-choose="{{ _('Choose a crop and district to load price references.') }}"
+                             data-loading="{{ _('Loading saved government mandi prices…') }}"
+                             data-above="{{ _('above the current mandi average') }}"
+                             data-below="{{ _('below the current mandi average') }}"
+                             data-similar="{{ _('close to the current mandi average') }}"
+                             data-above-msp="{{ _('above MSP') }}"
+                             data-below-msp="{{ _('below MSP') }}"
+                             data-similar-msp="{{ _('close to MSP') }}"
+                             data-district-scope="{{ _('Selected district') }}"
+                             data-gujarat-scope="{{ _('Gujarat-wide reference (no saved price in this district)') }}"
+                             data-history="{{ _('A trend estimate needs at least five distinct price dates.') }}">
+                        <h2 class="h6 fw-bold text-forest mb-1">{{ _('Price guidance for your listing') }}</h2>
+                        <p class="small text-muted-kc mb-3">{{ _('Based on daily prices imported from the Government of India AGMARKNET feed.') }}</p>
+                        <p id="priceInsightStatus" class="small text-muted-kc mb-2" aria-live="polite">{{ _('Choose a crop and district to load price references.') }}</p>
+                        <div id="priceInsightValues" class="row g-2 d-none">
+                            <div class="col-md-4">
+                                <div class="bg-white rounded-2 p-2 h-100">
+                                    <div class="small text-muted-kc">{{ _('Latest saved mandi average') }}</div>
+                                    <strong id="latestMandiPrice" class="text-forest"></strong>
+                                    <div id="latestMandiDate" class="small text-muted-kc"></div>
+                                    <div id="listingPriceScope" class="small text-muted-kc"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="bg-white rounded-2 p-2 h-100">
+                                    <div class="small text-muted-kc">{{ _('Government MSP') }}</div>
+                                    <strong id="listingMspPrice" class="text-forest">{{ _('No matching MSP record') }}</strong>
+                                    <div id="listingMspYear" class="small text-muted-kc"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4" id="forecastPriceBox">
+                                <div class="bg-white rounded-2 p-2 h-100">
+                                    <div class="small text-muted-kc">{{ _('7-day trend estimate') }}</div>
+                                    <strong id="listingForecastPrice" class="text-forest"></strong>
+                                    <div id="listingForecastDate" class="small text-muted-kc"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="askingPriceComparison" class="small fw-semibold text-forest mt-2 mb-0"></p>
+                        <p id="askingMspComparison" class="small fw-semibold text-forest mt-1 mb-0"></p>
+                        <p class="small text-muted-kc mt-2 mb-0">{{ _('All mandi and MSP references are converted from ₹ per quintal to your selected listing unit.') }}</p>
+                    </section>
 
                     <!-- Optional Regional Bulk Pooling Section -->
                     <div class="p-3 rounded-3 bg-butter border mb-3">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <i class="bi bi-truck text-forest"></i>
                             <label for="targetPoolQty" class="form-label small fw-bold text-forest mb-0">
-                                Regional Bulk Booking Target (Optional)
+                                {{ _('Regional Bulk Booking Target (Optional)') }}
                             </label>
                         </div>
-                        <p class="small text-muted-kc mb-2">
-                            Want to wait until enough buyers from the same region book to fill a full truckload? Enter your target dispatch quantity (in the same unit selected above).
-                        </p>
+                        <p class="small text-muted-kc mb-2">{{ _('Want to wait until enough buyers from the same region book to fill a full truckload? Enter your target dispatch quantity (in the same unit selected above).') }}</p>
                         <input type="number" id="targetPoolQty" name="target_pool_qty" class="form-control form-control-sm" step="0.01" min="0.01" placeholder="e.g. 100 (leave blank for standard direct sale)">
                     </div>
 
                     <div class="mb-4">
-                        <label for="description" class="form-label small fw-medium">Notes / Description (Optional)</label>
+                        <label for="description" class="form-label small fw-medium">{{ _('Notes / Description (Optional)') }}</label>
                         <textarea id="description" name="description" rows="3" class="form-control" placeholder="Mention organic practices, moisture level, packing type, etc."></textarea>
                     </div>
 
                     <div class="d-flex justify-content-end gap-2">
-                        <a href="{{ url_for('my_listings') }}" class="btn btn-outline-secondary rounded-2 px-3">Cancel</a>
+                        <a href="{{ url_for('my_listings') }}" class="btn btn-outline-secondary rounded-2 px-3">{{ _('Cancel') }}</a>
                         <button type="submit" class="btn btn-primary rounded-2 px-4">
-                            <i class="bi bi-check2 me-1"></i>Publish Listing
+                            <i class="bi bi-check2 me-1"></i>{{ _('Publish Listing') }}
                         </button>
                     </div>
                 </form>
@@ -120,4 +160,151 @@
     </div>
 
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+    const card = document.getElementById("listingPriceInsight");
+    const cropSelect = document.getElementById("cropId");
+    const districtInput = document.getElementById("location");
+    const unitSelect = document.getElementById("unit");
+    const expectedPriceInput = document.getElementById("expectedPrice");
+    const status = document.getElementById("priceInsightStatus");
+    const values = document.getElementById("priceInsightValues");
+    const comparison = document.getElementById("askingPriceComparison");
+    const mspComparison = document.getElementById("askingMspComparison");
+    let latestReferences = null;
+    let requestController = null;
+
+    const money = (amount) => `₹${Number(amount).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+    function fromQuintal(amount) {
+        if (unitSelect.value === "Kg") return amount / 100;
+        if (unitSelect.value === "Ton") return amount * 10;
+        return amount;
+    }
+
+    function toQuintal(amount) {
+        if (unitSelect.value === "Kg") return amount * 100;
+        if (unitSelect.value === "Ton") return amount / 10;
+        return amount;
+    }
+
+    function renderReferences() {
+        if (!latestReferences || !latestReferences.found) {
+            comparison.textContent = "";
+            mspComparison.textContent = "";
+            return;
+        }
+        const askingPrice = Number(expectedPriceInput.value);
+        if (!Number.isFinite(askingPrice) || askingPrice <= 0) {
+            comparison.textContent = "";
+            mspComparison.textContent = "";
+            return;
+        }
+        const delta = toQuintal(askingPrice) - latestReferences.current_price;
+        const threshold = Math.max(1, latestReferences.current_price * 0.01);
+        let phrase = card.dataset.similar;
+        if (delta > threshold) phrase = card.dataset.above;
+        else if (delta < -threshold) phrase = card.dataset.below;
+        comparison.textContent = `{{ _('Your asking price is') }} ${money(askingPrice)} / ${unitSelect.value} — ${money(Math.abs(fromQuintal(delta)))} / ${unitSelect.value} ${phrase}.`;
+        if (latestReferences.msp_price === null) {
+            mspComparison.textContent = "";
+        } else {
+            const mspDelta = toQuintal(askingPrice) - latestReferences.msp_price;
+            const mspThreshold = Math.max(1, latestReferences.msp_price * 0.01);
+            let mspPhrase = card.dataset.similarMsp;
+            if (mspDelta > mspThreshold) mspPhrase = card.dataset.aboveMsp;
+            else if (mspDelta < -mspThreshold) mspPhrase = card.dataset.belowMsp;
+            mspComparison.textContent = `{{ _('Your asking price is') }} ${money(Math.abs(fromQuintal(mspDelta)))} / ${unitSelect.value} ${mspPhrase}.`;
+        }
+    }
+
+    async function loadReferences() {
+        const cropId = cropSelect.value;
+        const district = districtInput.value.trim();
+        latestReferences = null;
+        comparison.textContent = "";
+        values.classList.add("d-none");
+        if (!cropId || !district) {
+            status.textContent = card.dataset.choose;
+            return;
+        }
+        if (requestController) requestController.abort();
+        requestController = new AbortController();
+        status.textContent = card.dataset.loading;
+        const params = new URLSearchParams({crop_id: cropId, district});
+        try {
+            const response = await fetch(`{{ url_for('listing_price_insight') }}?${params}`, {
+                headers: {"Accept": "application/json"},
+                signal: requestController.signal
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "Could not load price references.");
+
+            latestReferences = result;
+            if (!result.found) {
+                status.textContent = result.message;
+                if (result.msp_price !== null) {
+                    values.classList.remove("d-none");
+                    document.getElementById("listingMspPrice").textContent = `${money(fromQuintal(result.msp_price))} / ${unitSelect.value}`;
+                    document.getElementById("listingMspYear").textContent = result.msp_year || "";
+                    document.getElementById("forecastPriceBox").classList.add("d-none");
+                    document.getElementById("latestMandiPrice").textContent = "—";
+                    document.getElementById("latestMandiDate").textContent = "";
+                }
+                return;
+            }
+
+            status.textContent = "";
+            values.classList.remove("d-none");
+            document.getElementById("latestMandiPrice").textContent = `${money(fromQuintal(result.current_price))} / ${unitSelect.value}`;
+            document.getElementById("latestMandiDate").textContent = `{{ _('Price date') }}: ${result.price_date}`;
+            document.getElementById("listingPriceScope").textContent = result.price_scope === "gujarat"
+                ? card.dataset.gujaratScope
+                : card.dataset.districtScope;
+            document.getElementById("listingMspPrice").textContent = result.msp_price === null
+                ? `{{ _('No matching MSP record') }}`
+                : `${money(fromQuintal(result.msp_price))} / ${unitSelect.value}`;
+            document.getElementById("listingMspYear").textContent = result.msp_year || "";
+
+            const forecastBox = document.getElementById("forecastPriceBox");
+            if (result.estimate) {
+                forecastBox.classList.remove("d-none");
+                document.getElementById("listingForecastPrice").textContent =
+                    `${money(fromQuintal(result.estimate.low))} – ${money(fromQuintal(result.estimate.high))} / ${unitSelect.value}`;
+                document.getElementById("listingForecastDate").textContent =
+                    `{{ _('Estimate date') }}: ${result.estimate.forecast_date}`;
+            } else {
+                forecastBox.classList.add("d-none");
+                status.textContent = `${result.history_dates} {{ _('distinct price dates saved.') }} ${card.dataset.history}`;
+            }
+            renderReferences();
+        } catch (error) {
+            if (error.name !== "AbortError") status.textContent = error.message;
+        }
+    }
+
+    cropSelect.addEventListener("change", loadReferences);
+    districtInput.addEventListener("change", loadReferences);
+    districtInput.addEventListener("blur", loadReferences);
+    unitSelect.addEventListener("change", () => {
+        if (!latestReferences) return;
+        if (latestReferences.found) {
+            document.getElementById("latestMandiPrice").textContent = `${money(fromQuintal(latestReferences.current_price))} / ${unitSelect.value}`;
+            if (latestReferences.estimate) {
+                document.getElementById("listingForecastPrice").textContent =
+                    `${money(fromQuintal(latestReferences.estimate.low))} – ${money(fromQuintal(latestReferences.estimate.high))} / ${unitSelect.value}`;
+            }
+            renderReferences();
+        }
+        if (latestReferences.msp_price !== null) {
+            document.getElementById("listingMspPrice").textContent = `${money(fromQuintal(latestReferences.msp_price))} / ${unitSelect.value}`;
+            renderReferences();
+        }
+    });
+    expectedPriceInput.addEventListener("input", renderReferences);
+})();
+</script>
 {% endblock %}

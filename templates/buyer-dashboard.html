@@ -16,7 +16,7 @@
                     Welcome, {{ session.get("name", "Buyer") }}
                 </h1>
                 <p class="small text-muted-kc mb-0">
-                    Compare farmer prices against live Gujarat mandi rates, join regional crop bookings, and manage your bulk demands.
+                    Compare farmer prices against live Gujarat mandi rates and manage your crop requirements.
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
@@ -27,6 +27,7 @@
                     Browse Crops
                 </a>
             </div>
+            
         </div>
     </div>
 
@@ -53,6 +54,20 @@
                 <div class="small text-muted-kc">Track enquiry status <i class="bi bi-arrow-right ms-1"></i></div>
             </a>
         </div>
+          <div class="col-sm-6 col-lg-3">
+    <a href="{{ url_for('my_orders') }}"
+       class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-white">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-medium text-muted-kc">My Orders</span>
+            <i class="bi bi-box-seam text-forest"></i>
+        </div>
+
+        <div class="small text-muted-kc">
+            Inspect produce and track payment and dispatch
+            <i class="bi bi-arrow-right ms-1"></i>
+        </div>
+    </a>
+</div>
 
         <div class="col-sm-6 col-lg-3">
             <a href="{{ url_for('my_enquiries') }}" class="kc-card kc-card-link d-block p-4 text-decoration-none h-100 bg-sage">
