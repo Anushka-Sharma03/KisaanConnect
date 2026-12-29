@@ -151,60 +151,80 @@
 
 {% else %}
     <!-- ================= PUBLIC LANDING PAGE ================= -->
-    <section class="bg-forest text-white py-5">
-        <div class="container py-4">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-7">
-                    <div class="small text-wheat fw-semibold text-uppercase mb-2" style="letter-spacing: 0.06em;">
-                        Gujarat Direct Agri-Trade Platform
-                    </div>
-                    <h1 class="display-5 fw-bold mb-3">
-                        Buy and sell crops directly across Gujarat, backed by real mandi rates.
-                    </h1>
-                    <p class="text-white-50 fs-6 mb-4 col-lg-10">
-                        KisaanConnect connects Gujarat farmers with wholesale buyers without commission agents. Check daily APMC mandi prices, compare against government MSP, and negotiate directly.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="{{ url_for('register') }}" class="btn btn-wheat btn-lg px-4 rounded-2">
-                            Create Free Account
-                        </a>
-                        <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-light btn-lg px-4 rounded-2">
-                            Check Mandi Prices
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Practical Trade Summary Box -->
-                <div class="col-lg-5">
-                    <div class="bg-white text-dark rounded-3 p-4 border">
-                        <div class="small fw-semibold text-forest text-uppercase mb-3">Platform Capabilities</div>
-                        <div class="d-flex flex-column gap-3">
-                            <div class="d-flex gap-3">
-                                <i class="bi bi-shop-window text-forest fs-5"></i>
-                                <div>
-                                    <div class="fw-semibold small">Live Gujarat APMC Mandi Rates</div>
-                                    <div class="small text-muted-kc">Min, max, and modal prices across Rajkot, Gondal, Mehsana, Anand, Surat, and more.</div>
-                                </div>
-                            </div>
-                            <div class="d-flex gap-3">
-                                <i class="bi bi-shield-check text-forest fs-5"></i>
-                                <div>
-                                    <div class="fw-semibold small">MSP Benchmark Comparison</div>
-                                    <div class="small text-muted-kc">Instantly see whether mandi prices are above or below Government MSP.</div>
-                                </div>
-                            </div>
-                            <div class="d-flex gap-3">
-                                <i class="bi bi-arrow-left-right text-forest fs-5"></i>
-                                <div>
-                                    <div class="fw-semibold small">Direct Offers &amp; Bulk Requirements</div>
-                                    <div class="small text-muted-kc">Farmers list harvest grades; buyers send offers or post bulk crop requirements.</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="home-hero-carousel bg-forest text-white">
+      <div id="homeBgCarousel"
+           class="carousel slide carousel-fade"
+           data-bs-ride="carousel"
+           data-bs-interval="4500"
+           data-bs-pause="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="{{ url_for('static', filename='images/bg1.jpeg') }}" alt="Gujarat farmland">
+          </div>
+          <div class="carousel-item">
+            <img src="{{ url_for('static', filename='images/bg2.jpeg') }}" alt="Harvest crops">
+          </div>
+          <div class="carousel-item">
+            <img src="{{ url_for('static', filename='images/bg3.jpeg') }}" alt="APMC mandi trade">
+          </div>
         </div>
+      </div>
+
+      <div class="hero-overlay py-5">
+        <div class="container py-4">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <div class="small text-wheat fw-semibold text-uppercase mb-2" style="letter-spacing: 0.06em;">
+                Gujarat Direct Agri-Trade Platform
+              </div>
+              <h1 class="display-5 fw-bold mb-3">
+                Buy and sell crops directly across Gujarat, backed by real mandi rates.
+              </h1>
+              <p class="text-white-50 fs-6 mb-4 col-lg-10">
+                KisaanConnect connects Gujarat farmers with wholesale buyers without commission agents. Check daily APMC
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('register') }}" class="btn btn-wheat btn-lg px-4 rounded-2">
+                  Create Free Account
+                </a>
+                <a href="{{ url_for('mandi_prices') }}" class="btn btn-outline-light btn-lg px-4 rounded-2">
+                  Check Mandi Prices
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Practical Trade Summary Box -->
+            <div class="col-lg-5">
+              <div class="bg-white text-dark rounded-3 p-4 border">
+                <div class="small fw-semibold text-forest text-uppercase mb-3">Platform Capabilities</div>
+                <div class="d-flex flex-column gap-3">
+                  <div class="d-flex gap-3">
+                    <i class="bi bi-shop-window text-forest fs-5"></i>
+                    <div>
+                      <div class="fw-semibold small">Live Gujarat APMC Mandi Rates</div>
+                      <div class="small text-muted-kc">Min, max, and modal prices across Rajkot, Gondal, Mehsana, A</div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-3">
+                    <i class="bi bi-shield-check text-forest fs-5"></i>
+                    <div>
+                      <div class="fw-semibold small">MSP Benchmark Comparison</div>
+                      <div class="small text-muted-kc">Instantly see whether mandi prices are above or below Govern</div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-3">
+                    <i class="bi bi-arrow-left-right text-forest fs-5"></i>
+                    <div>
+                      <div class="fw-semibold small">Direct Offers &amp; Bulk Requirements</div>
+                      <div class="small text-muted-kc">Farmers list harvest grades; buyers send offers or post bulk</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Practical 2-Role Breakdown -->
