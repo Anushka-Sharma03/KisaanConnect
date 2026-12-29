@@ -166,3 +166,84 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     border-color: var(--kc-forest-light);
     box-shadow: 0 0 0 0.2rem rgba(27, 67, 50, 0.14);
 }
+
+/* Frequently Asked Questions */
+
+.faq-section {
+    background: #f5f8f2;
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #e2e8df;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.faq-item summary {
+    font-weight: 600;
+    color: #245c3a;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    float: right;
+    font-size: 20px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    color: #666;
+    margin: 15px 0 0;
+    line-height: 1.7;
+}
+
+.faq-item:hover {
+    border-color: #398653;
+}
+
+/* Home Hero Carousel */
+.home-hero-carousel {
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.home-hero-carousel .carousel,
+.home-hero-carousel .carousel-inner,
+.home-hero-carousel .carousel-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.home-hero-carousel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero-carousel .hero-overlay {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 38, 24, 0.82) 0%,
+    rgba(15, 38, 24, 0.58) 60%,
+    rgba(15, 38, 24, 0.72) 100%
+  );
+}

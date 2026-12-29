@@ -13,7 +13,6 @@ def save_listing(
     harvest_date="",
     quality_grade="",
     description="",
-    target_pool_qty=None,
 ):
     if not all([farmer_id, crop_id, quantity, unit, price, location]):
         raise ValueError("Please fill in all required fields.")
@@ -39,15 +38,6 @@ def save_listing(
 
     clean_grade = quality_grade if quality_grade in {"A", "B", "C"} else None
 
-    pool_val = None
-    if target_pool_qty is not None and str(target_pool_qty).strip() != "":
-        try:
-            pool_val = Decimal(str(target_pool_qty))
-            if pool_val <= 0:
-                raise ValueError("Target truckload quantity must be greater than zero.")
-        except InvalidOperation:
-            raise ValueError("Target truckload quantity must be a valid number.")
-
     connection = get_db_connection()
     if connection is None:
         raise RuntimeError("Database connection failed.")
@@ -61,7 +51,7 @@ def save_listing(
                 (farmer_id, crop_id, variety, quantity, unit, expected_price,
                  harvest_date, quality_grade, location, description,
                  target_pool_qty, pool_status)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Open')
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, 'Open')
             """,
             (
                 farmer_id,
@@ -74,7 +64,6 @@ def save_listing(
                 clean_grade,
                 location,
                 description or None,
-                pool_val,
             ),
         )
         connection.commit()
